@@ -4,6 +4,8 @@ import java.time.Duration;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.example.service.session.RedisSessionService;
+import org.jetbrains.annotations.Contract;
+import org.jetbrains.annotations.NotNull;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 
@@ -18,7 +20,8 @@ public class RedisSessionServiceImpl implements RedisSessionService {
   private static final String SESSION_PREFIX = "session:";
   private static final Duration SESSION_TTL = Duration.ofMinutes(30);
 
-  private String key(String username) {
+  @Contract(value = "null -> fail", pure = true)
+  private @NotNull String key(String username) {
     if (username == null) {
       throw new IllegalArgumentException("Username cannot be blank");
     }

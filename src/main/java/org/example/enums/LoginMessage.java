@@ -1,26 +1,32 @@
 package org.example.enums;
 
+import lombok.Getter;
+
+/**
+ * Messages and formatting templates for authentication and session lifecycle outcomes.
+ */
+@Getter
 public enum LoginMessage {
-    USERNAMEANDPASSWORD_ISNULL("LOGIN FAILED: USERNAME AND PASSWORD CANNOT BE EMPTY!"),
-    USERPASSWRONG("LOGIN FAILED: INCORRECT USERNAME AND PASSWORD"),
-    ACCOUNT_NOTFOUND("LOGIN FAILED: ACCOUNT NOT REGISTERED"),
-    WRONGPASSWORD("LOGIN FAILED: INCORRECT PASSWORD"),
-    LOGINSUCCESS("LOGIN SUCCESS: WELCOME "),
-    INVALIDSESSION("ACCESS DENIED: INVALID LOGIN SESSION!"),
-    ACCOUNTWITHEMPLOYEEID_NOT_FOUND("Account not found: Employee account with ID %s not found!"),
-    SESSIONACTIVE("LOGIN FAILED: SESSION IS ACTIVE AND CURRENTLY USED BY ANOTHER DEVICE!");
+  ACCOUNT_NOTFOUND("Login failed: account not registered"),
+  WRONGPASSWORD("Login failed: incorrect password"),
+  LOGINSUCCESS("Login success: welcome "),
+  INVALIDSESSION("Access denied: invalid login session!"),
+  ACCOUNTWITHEMPLOYEEID_NOT_FOUND("Account not found: employee account with ID %s not found!"),
+  SESSIONACTIVE("Login failed: session is active and currently used by another device!");
 
-    private final String desc;
+  private final String desc;
 
-    LoginMessage(String desc) {
-        this.desc = desc;
-    }
+  LoginMessage(String desc) {
+    this.desc = desc;
+  }
 
-    public String getDesc() {
-        return desc;
-    }
-
-    public String format(Object... args) {
-        return String.format(desc, args);
-    }
+  /**
+   * Formats the message description template using the provided arguments.
+   *
+   * @param args the arguments referenced by the format specifiers in the description
+   * @return the formatted message string
+   */
+  public String format(Object... args) {
+    return String.format(desc, args);
+  }
 }

@@ -61,10 +61,11 @@ public class AuthEmployeeController {
    * @param request the registration request body containing employee credentials and role details
    * @return ResponseEntity with a success message or bad request error description
    */
-  @PostMapping("/register-account")
+  @PostMapping("/register")
   public ResponseEntity<ApiResponse<RegisterResponse>> registerEmployeesAccount(
-      @Valid @RequestBody RegisterRequest request) {
-    RegisterResponse response = authEmployeeService.registerEmployeesAccount(request);
+      @Valid @RequestBody RegisterRequest request,
+      Authentication authentication) {
+    RegisterResponse response = authEmployeeService.registerEmployeesAccount(request, authentication);
 
     ApiResponse<RegisterResponse> apiResponse = ApiResponse.<RegisterResponse>builder()
         .success(true)
@@ -84,7 +85,7 @@ public class AuthEmployeeController {
    * @param response the HTTP response used to add the access token cookie
    * @return a response entity containing success message or unauthorized error if credentials fail
    */
-  @PostMapping("/login-employee")
+  @PostMapping("/login")
   public ResponseEntity<Map<String, String>> login(
       @Valid @RequestBody LoginRequest request,
       HttpServletResponse response) {
@@ -120,7 +121,7 @@ public class AuthEmployeeController {
    * @return a {@link ResponseEntity} containing an {@link ApiResponse} with a list of
    *     {@link ShowAccountEmployeeResponse} objects
    */
-  @GetMapping("/show-accounts")
+  @GetMapping("/accounts")
   public ResponseEntity<ApiResponse<List<ShowAccountEmployeeResponse>>> getAllAccounts() {
     List<ShowAccountEmployeeResponse> employeeAccounts =
         authEmployeeService.showAccounts();
@@ -142,7 +143,7 @@ public class AuthEmployeeController {
    * @return a {@link ResponseEntity} containing a standard {@link ApiResponse}
    *         with the retrieved {@link EmployeeAccount} data
    */
-  @GetMapping("/account-{employeeId}")
+  @GetMapping("/account/{employeeId}")
   public ResponseEntity<ApiResponse<EmployeeAccount>> getAccountById(
       @PathVariable String employeeId
   ) {
@@ -194,7 +195,7 @@ public class AuthEmployeeController {
    * @return a {@link ResponseEntity} containing a standard
    *      {@link ApiResponse} confirming the deletion
    */
-  @DeleteMapping("/delete/account/{employeeId}")
+  @DeleteMapping("/account/{employeeId}")
   public ResponseEntity<ApiResponse<Void>> deleteEmployeeAccount(
       @PathVariable String employeeId,
       @NotNull Authentication authentication

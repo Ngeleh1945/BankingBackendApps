@@ -7,6 +7,7 @@ import org.jetbrains.annotations.NotNull;
 import org.springframework.context.support.DefaultMessageSourceResolvable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -114,5 +115,30 @@ public class GlobalExceptionHandler {
             STATUS, HttpStatus.BAD_REQUEST.value(),
             MESSAGE, message
         ));
+  }
+
+  /**
+   * Handles {@link AccessDeniedException} when an authenticated user attempts
+   * to access a resource or action without sufficient permissions.
+   *
+   * @param e the {@link AccessDeniedException} thrown by Spring Security or authorization checks
+   * @return a {@link ResponseEntity} with HTTP status {@code 403 Forbidden}
+   *         containing a standardized {@link ApiResponse} error payload
+   */
+  @ExceptionHandler(AccessDeniedException.class)
+  public ResponseEntity<ApiResponse<Void>> handleAccessDenied(
+      AccessDeniedException e) {
+
+    log.warn("Access denied: {}", e.getMessage());
+
+    ApiResponse<Void> response = ApiResponse.<Void>builder()
+        .success(false)
+        .message(e.getMessage())
+        .data(null)
+        .build();
+
+    return ResponseEntity
+        .status(HttpStatus.FORBIDDEN)
+        .body(response);
   }
 }

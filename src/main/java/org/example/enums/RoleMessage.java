@@ -1,5 +1,11 @@
 package org.example.enums;
 
+import lombok.Getter;
+
+/**
+ * Messages representing outcomes for role validation, creation, and retrieval operations.
+ */
+@Getter
 public enum RoleMessage {
   DESCRIPTIONALREADYEXIST("Failed to add: Role description already exists"),
   NOT_FOUND("Role with description %s is not found"),
@@ -10,9 +16,5 @@ public enum RoleMessage {
 
   RoleMessage(String desc) {
     this.desc = desc;
-  }
-
-  public String getDesc() {
-    return desc;
   }
 }

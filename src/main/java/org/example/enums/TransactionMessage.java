@@ -1,18 +1,20 @@
 package org.example.enums;
 
+import lombok.Getter;
+
+/**
+ * Messages representing outcomes and errors for banking transaction operations.
+ */
+@Getter
 public enum TransactionMessage {
-    TRANSFER_FAILED_NOTFOUND("TRANSFER GAGAL, NOREK PENGIRIM TIDAK DITEMUKAN"),
-    CASHWITHDRAWAL_FAILED_NOTFOUND("TARIK TUNAI GAGAL, NOREK TIDAK VALID!"),
-    CASH_DEPOSIT("SETOR TUNAI GAGAL, NOREK TIDAK VALID!"),
-    INSUFFICIENT_BALANCE("TRANSAKSI GAGAL, SALDO TIDAK CUKUP!");
+  TRANSFER_FAILED_NOTFOUND("Transfer failed: sender account number not found"),
+  CASHWITHDRAWAL_FAILED_NOTFOUND("Cash withdrawal failed: invalid account number!"),
+  CASH_DEPOSIT("Cash deposit failed: invalid account number!"),
+  INSUFFICIENT_BALANCE("Transaction failed: insufficient balance!");
 
-    private final String desc;
+  private final String desc;
 
-    TransactionMessage(String desc) {
-        this.desc = desc;
-    }
-
-    public String getDesc() {
-        return desc;
-    }
+  TransactionMessage(String desc) {
+    this.desc = desc;
+  }
 }

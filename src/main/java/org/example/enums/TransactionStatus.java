@@ -2,18 +2,17 @@ package org.example.enums;
 
 import lombok.Getter;
 
-
+/**
+ * Status values representing the outcome of a transaction.
+ */
+@Getter
 public enum TransactionStatus {
-    SUCCESS("TRANSFER SUKSES"),
-    FAILED("TRANSFER GAGAL");
+  SUCCESS("Transfer successful"),
+  FAILED("Transfer failed");
 
-    private final String description;
+  private final String desc;
 
-    TransactionStatus(String description){
-        this.description = description;
-    }
-
-    public String getDescription() {
-        return description;
-    }
+  TransactionStatus(String desc) {
+    this.desc = desc;
+  }
 }

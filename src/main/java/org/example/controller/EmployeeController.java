@@ -45,7 +45,7 @@ public class EmployeeController {
    * @return a {@link ResponseEntity} containing the {@link AddEmployeeResponse} and
    *      HTTP status 201 (Created) upon successful persistence.
    */
-  @PostMapping("/add-employee")
+  @PostMapping
   public ResponseEntity<ApiResponse<AddEmployeeResponse>> addEmployee(
       @Valid @RequestBody AddEmployeeRequest request) {
 
@@ -69,7 +69,7 @@ public class EmployeeController {
    * @return a {@link ResponseEntity} containing a list of {@link ShowEmployeeResponse} objects
    *      with HTTP status 200 (OK).
    */
-  @GetMapping("/show-employee")
+  @GetMapping
   public ResponseEntity<ApiResponse<List<ShowEmployeeResponse>>> getAllEmployees() {
 
     List<ShowEmployeeResponse> employees =
@@ -121,7 +121,7 @@ public class EmployeeController {
    * @return a {@link ResponseEntity} containing the {@link Employee} profile data
    *      with HTTP status 200 (OK).
    */
-  @GetMapping("/profile")
+  @GetMapping("/me")
   public ResponseEntity<ApiResponse<ShowEmployeeResponse>> getMyProfile(
       @NotNull Authentication authentication) {
 
@@ -148,7 +148,7 @@ public class EmployeeController {
    * @param employeeId the unique identifier of the employee to be deleted
    * @return a ResponseEntity containing the success status and response message
    */
-  @DeleteMapping("/delete/{employeeId}")
+  @DeleteMapping("/{employeeId}")
   public ResponseEntity<ApiResponse<Void>> deleteEmployeeById(
       @PathVariable String employeeId
   ) {
@@ -172,7 +172,7 @@ public class EmployeeController {
    * @return a ResponseEntity containing the API response structure, success status,
    *      update confirmation message, and the updated employee data.
    */
-  @PutMapping("/update/{employeeId}")
+  @PutMapping("/{employeeId}")
   public ResponseEntity<ApiResponse<AddEmployeeResponse>> updateEmployeeById(
       @PathVariable String employeeId,
       @Valid @RequestBody AddEmployeeRequest request

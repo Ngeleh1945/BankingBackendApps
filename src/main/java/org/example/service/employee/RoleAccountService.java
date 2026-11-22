@@ -24,6 +24,12 @@ public interface RoleAccountService {
    */
   List<RoleAccount> getAllRole();
 
+  /**
+   * Retrieves role account data associated with the given employee identifier.
+   *
+   * @param employeeId the identifier of the employee whose role data is requested
+   * @return an {@link Optional} containing the matching {@link RoleAccount}, or empty if not found
+   */
   Optional<RoleAccount> getRoleDataById(String employeeId);
 
   /**

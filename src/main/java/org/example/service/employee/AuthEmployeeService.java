@@ -17,7 +17,7 @@ public interface AuthEmployeeService {
    *
    * @param account the employee account details to register
    */
-  RegisterResponse registerEmployeesAccount(RegisterRequest account);
+  RegisterResponse registerEmployeesAccount(RegisterRequest account, Authentication authentication);
 
   /**
    * Authenticates an employee login attempt.

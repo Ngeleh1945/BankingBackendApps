@@ -24,7 +24,7 @@ public class BankCodeController {
    * @return a {@link ResponseEntity}
    *      containing a list of {@link ShowBankCode} objects with HTTP 200 status
    */
-  @GetMapping("/all-bankname")
+  @GetMapping("/bankname")
   public ResponseEntity<List<ShowBankCode>> getAllBankName() {
     return ResponseEntity.ok(service.findAllBank());
   }

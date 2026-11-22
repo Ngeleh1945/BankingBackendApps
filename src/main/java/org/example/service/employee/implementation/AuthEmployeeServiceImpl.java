@@ -43,7 +43,11 @@ public class AuthEmployeeServiceImpl implements AuthEmployeeService {
 
   @Override
   @Transactional
-  public RegisterResponse registerEmployeesAccount(@NotNull RegisterRequest request) {
+  public RegisterResponse registerEmployeesAccount(
+      @NotNull RegisterRequest request,
+      Authentication authentication) {
+
+    validateRolePermission(authentication, "register");
 
     if (authRepository.existsById(request.getEmployeeId())) {
       throw new IllegalStateException(
@@ -134,7 +138,7 @@ public class AuthEmployeeServiceImpl implements AuthEmployeeService {
             LoginMessage.ACCOUNTWITHEMPLOYEEID_NOT_FOUND.format(employeeId)
         ));
 
-    validateRolePermission(authentication);
+    validateRolePermission(authentication, "modify");
     validateAccountNotInUse(account, "modify");
 
     account.setRoleId(request.getRoleId());
@@ -150,7 +154,7 @@ public class AuthEmployeeServiceImpl implements AuthEmployeeService {
             LoginMessage.ACCOUNTWITHEMPLOYEEID_NOT_FOUND.format(employeeId)
         ));
 
-    validateRolePermission(authentication);
+    validateRolePermission(authentication, "delete");
     validateAccountNotInUse(account, "delete");
 
     authRepository.delete(account);
@@ -161,7 +165,7 @@ public class AuthEmployeeServiceImpl implements AuthEmployeeService {
     redisSessionService.deleteSession(username);
   }
 
-  private void validateRolePermission(@NotNull Authentication authentication) {
+  private void validateRolePermission(@NotNull Authentication authentication, String action) {
     boolean hasPermission = authentication.getAuthorities().stream()
         .anyMatch(grantedAuthority ->
             grantedAuthority.getAuthority().equals("Admin")
@@ -169,7 +173,7 @@ public class AuthEmployeeServiceImpl implements AuthEmployeeService {
         );
 
     if (!hasPermission) {
-      throw new AccessDeniedException("You are not authorized to update account role");
+      throw new AccessDeniedException(EmployeeAccountMessage.UNAUTHORIZED_ACTION.getDesc());
     }
   }
 

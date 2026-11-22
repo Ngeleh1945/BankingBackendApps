@@ -2,20 +2,19 @@ package org.example.enums;
 
 import lombok.Getter;
 
-
+/**
+ * Types of banking transactions supported by the system.
+ */
+@Getter
 public enum TransactionType {
-    TRANSFER_SESAMA("Transfer Sesama Bank"),
-    CASH_WITHDRAWAL("Tarik tunai"),
-    CASH_DEPOSIT("Setor tunai"),
-    CASH_DEPOSIT_TO("Setor tunai ke rekening lain");
+  TRANSFER_SESAMA("Same-bank transfer"),
+  CASH_WITHDRAWAL("Cash withdrawal"),
+  CASH_DEPOSIT("Cash deposit"),
+  CASH_DEPOSIT_TO("Cash deposit to another account");
 
+  private final String desc;
 
-    private final String desc;
-    TransactionType(String desc){
-        this.desc = desc;
-    }
-
-    public String getDesc() {
-        return desc;
-    }
+  TransactionType(String desc) {
+    this.desc = desc;
+  }
 }

@@ -40,8 +40,7 @@ public class SecurityConfig {
         .cors(cors -> {})
         .authorizeHttpRequests(auth -> auth
             .requestMatchers(
-                "/api/auth/login-employee",
-                "/api/auth/register-employee"
+                "/api/auth/login"
             )
             .permitAll()
             .anyRequest()
