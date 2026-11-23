@@ -3,6 +3,7 @@ package org.example.controller;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.example.dto.common.ApiResponse;
 import org.example.dto.region.RegionRequest;
 import org.example.dto.region.RegionResponse;
 import org.example.model.region.Region;
@@ -78,7 +79,7 @@ public class RegionController {
    * @return a {@link ResponseEntity} with HTTP status 204 (No Content) upon successful deletion
    */
   @DeleteMapping("/{regionCode}")
-  public ResponseEntity<Void> deleteRegion(@PathVariable String regionCode) {
+  public ResponseEntity<ApiResponse<Void>> deleteRegion(@PathVariable String regionCode) {
     service.deleteRegion(regionCode);
     return ResponseEntity
         .noContent()

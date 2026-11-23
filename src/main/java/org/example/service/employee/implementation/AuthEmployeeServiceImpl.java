@@ -15,13 +15,13 @@ import org.example.enums.LoginMessage;
 import org.example.model.employee.EmployeeAccount;
 import org.example.repository.employee.EmployeeAccountRepository;
 import org.example.repository.employee.RoleAccountRepository;
+import org.example.service.authorization.AuthorizationValidatorService;
 import org.example.service.employee.AuthEmployeeService;
 import org.example.service.jwt.JwtService;
 import org.example.service.session.RedisSessionService;
 import org.jetbrains.annotations.NotNull;
 import org.mindrot.jbcrypt.BCrypt;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
@@ -37,6 +37,7 @@ public class AuthEmployeeServiceImpl implements AuthEmployeeService {
   private final RoleAccountRepository roleAccountRepository;
   private final JwtService jwtService;
   private final RedisSessionService redisSessionService;
+  private final AuthorizationValidatorService authorizationValidatorService;
 
   @Value("${app.security.cookie.secure:false}")
   private boolean isCookieSecure;
@@ -47,7 +48,7 @@ public class AuthEmployeeServiceImpl implements AuthEmployeeService {
       @NotNull RegisterRequest request,
       Authentication authentication) {
 
-    validateRolePermission(authentication, "register");
+    authorizationValidatorService.validateRolePermission(authentication, "register");
 
     if (authRepository.existsById(request.getEmployeeId())) {
       throw new IllegalStateException(
@@ -138,8 +139,8 @@ public class AuthEmployeeServiceImpl implements AuthEmployeeService {
             LoginMessage.ACCOUNTWITHEMPLOYEEID_NOT_FOUND.format(employeeId)
         ));
 
-    validateRolePermission(authentication, "modify");
-    validateAccountNotInUse(account, "modify");
+    authorizationValidatorService.validateRolePermission(authentication, "modify");
+    authorizationValidatorService.validateAccountNotInUse(account, "modify", "account");
 
     account.setRoleId(request.getRoleId());
 
@@ -154,8 +155,8 @@ public class AuthEmployeeServiceImpl implements AuthEmployeeService {
             LoginMessage.ACCOUNTWITHEMPLOYEEID_NOT_FOUND.format(employeeId)
         ));
 
-    validateRolePermission(authentication, "delete");
-    validateAccountNotInUse(account, "delete");
+    authorizationValidatorService.validateRolePermission(authentication, "delete");
+    authorizationValidatorService.validateAccountNotInUse(account, "delete", "account");
 
     authRepository.delete(account);
   }
@@ -163,25 +164,5 @@ public class AuthEmployeeServiceImpl implements AuthEmployeeService {
   @Override
   public void adminLogout(String username) {
     redisSessionService.deleteSession(username);
-  }
-
-  private void validateRolePermission(@NotNull Authentication authentication, String action) {
-    boolean hasPermission = authentication.getAuthorities().stream()
-        .anyMatch(grantedAuthority ->
-            grantedAuthority.getAuthority().equals("Admin")
-            || grantedAuthority.getAuthority().equals("Super Admin")
-        );
-
-    if (!hasPermission) {
-      throw new AccessDeniedException(EmployeeAccountMessage.UNAUTHORIZED_ACTION.getDesc());
-    }
-  }
-
-  private void validateAccountNotInUse(EmployeeAccount account, String action) {
-    if (redisSessionService.hasActiveSession(account.getUsername())) {
-      throw new IllegalStateException(
-          "Cannot " + action + "account because it's currently in use"
-      );
-    }
   }
 }

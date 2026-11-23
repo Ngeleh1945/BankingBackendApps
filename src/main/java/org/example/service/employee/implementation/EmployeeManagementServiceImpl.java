@@ -14,8 +14,10 @@ import org.example.model.employee.Employee;
 import org.example.model.employee.EmployeeAccount;
 import org.example.repository.employee.EmployeeAccountRepository;
 import org.example.repository.employee.EmployeeRepository;
+import org.example.service.authorization.AuthorizationValidatorService;
 import org.example.service.employee.EmployeeManagementService;
 import org.jetbrains.annotations.NotNull;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
 /**
@@ -27,6 +29,7 @@ import org.springframework.stereotype.Service;
 public class EmployeeManagementServiceImpl implements EmployeeManagementService {
   private final EmployeeRepository repository;
   private final EmployeeAccountRepository employeeAccountRepository;
+  private final AuthorizationValidatorService authorizationValidatorService;
 
   @Override
   @Transactional
@@ -149,12 +152,24 @@ public class EmployeeManagementServiceImpl implements EmployeeManagementService 
 
   @Override
   @Transactional
-  public void deleteEmployees(String employeeId) {
+  public void deleteEmployees(String employeeId, Authentication authentication) {
     Employee employee = repository
         .findById(employeeId)
         .orElseThrow(() -> new EntityNotFoundException(
             messageNotFound(employeeId)
         ));
+
+    EmployeeAccount account = employeeAccountRepository
+        .findById(employeeId)
+            .orElseThrow(() -> {
+              return new IllegalArgumentException(
+                  "Employee with the specified employee id not found"
+              );
+            });
+
+
+    authorizationValidatorService.validateRolePermission(authentication, "delete");
+    authorizationValidatorService.validateAccountNotInUse(account, "delete", "employee");
 
     repository.delete(employee);
   }
@@ -163,8 +178,11 @@ public class EmployeeManagementServiceImpl implements EmployeeManagementService 
   @Transactional
   public AddEmployeeResponse update(
       String employeeId,
-      AddEmployeeRequest request
+      AddEmployeeRequest request,
+      Authentication authentication
   ) {
+    authorizationValidatorService.validateRolePermission(authentication, "update");
+
     Employee employee = repository
         .findById(employeeId)
         .orElseThrow(() -> new EntityNotFoundException(

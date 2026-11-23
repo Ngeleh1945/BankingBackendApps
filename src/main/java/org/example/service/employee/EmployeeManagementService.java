@@ -5,6 +5,7 @@ import org.example.dto.employee.AddEmployeeRequest;
 import org.example.dto.employee.AddEmployeeResponse;
 import org.example.dto.employee.GetEmployeeByIdResponse;
 import org.example.dto.employee.ShowEmployeeResponse;
+import org.springframework.security.core.Authentication;
 
 /**
  * Service interface for managing employee data.
@@ -45,7 +46,7 @@ public interface EmployeeManagementService {
    *
    * @param employeeId the unique identifier of the employee to be deleted
    */
-  void deleteEmployees(String employeeId);
+  void deleteEmployees(String employeeId, Authentication authentication);
 
   /**
    * Updates an existing employee's details with the provided request data.
@@ -54,5 +55,5 @@ public interface EmployeeManagementService {
    * @param request    the DTO containing the updated employee information
    * @return an {@link AddEmployeeResponse} containing the updated employee details
    */
-  AddEmployeeResponse update(String employeeId, AddEmployeeRequest request);
+  AddEmployeeResponse update(String employeeId, AddEmployeeRequest request, Authentication authentication);
 }

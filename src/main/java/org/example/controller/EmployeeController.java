@@ -150,9 +150,10 @@ public class EmployeeController {
    */
   @DeleteMapping("/{employeeId}")
   public ResponseEntity<ApiResponse<Void>> deleteEmployeeById(
-      @PathVariable String employeeId
+      @PathVariable String employeeId,
+      Authentication authentication
   ) {
-    employeeManagementService.deleteEmployees(employeeId);
+    employeeManagementService.deleteEmployees(employeeId, authentication);
 
     return ResponseEntity.ok(
         ApiResponse
@@ -175,12 +176,14 @@ public class EmployeeController {
   @PutMapping("/{employeeId}")
   public ResponseEntity<ApiResponse<AddEmployeeResponse>> updateEmployeeById(
       @PathVariable String employeeId,
-      @Valid @RequestBody AddEmployeeRequest request
+      @Valid @RequestBody AddEmployeeRequest request,
+      Authentication authentication
   ) {
 
     AddEmployeeResponse response = employeeManagementService.update(
         employeeId,
-        request
+        request,
+        authentication
     );
     return ResponseEntity.ok(
         ApiResponse

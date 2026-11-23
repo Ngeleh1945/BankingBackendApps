@@ -65,7 +65,8 @@ public class AuthEmployeeController {
   public ResponseEntity<ApiResponse<RegisterResponse>> registerEmployeesAccount(
       @Valid @RequestBody RegisterRequest request,
       Authentication authentication) {
-    RegisterResponse response = authEmployeeService.registerEmployeesAccount(request, authentication);
+    RegisterResponse response = authEmployeeService
+        .registerEmployeesAccount(request, authentication);
 
     ApiResponse<RegisterResponse> apiResponse = ApiResponse.<RegisterResponse>builder()
         .success(true)
@@ -196,19 +197,13 @@ public class AuthEmployeeController {
    *      {@link ApiResponse} confirming the deletion
    */
   @DeleteMapping("/account/{employeeId}")
-  public ResponseEntity<ApiResponse<Void>> deleteEmployeeAccount(
+  public ResponseEntity<Void> deleteEmployeeAccount(
       @PathVariable String employeeId,
-      @NotNull Authentication authentication
+      Authentication authentication
   ) {
     authEmployeeService.deleteAccount(employeeId, authentication);
 
-    return ResponseEntity.ok(
-        ApiResponse.<Void>builder()
-            .success(true)
-            .message("Account successfully deleted")
-            .data(null)
-            .build()
-    );
+    return ResponseEntity.noContent().build();
   }
 
   /**

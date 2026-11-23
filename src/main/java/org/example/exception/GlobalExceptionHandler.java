@@ -1,5 +1,6 @@
 package org.example.exception;
 
+import jakarta.persistence.EntityNotFoundException;
 import java.util.Map;
 import lombok.extern.slf4j.Slf4j;
 import org.example.dto.common.ApiResponse;
@@ -31,17 +32,20 @@ public class GlobalExceptionHandler {
    * @return a ResponseEntity containing the conflict status and error details
    */
   @ExceptionHandler(IllegalStateException.class)
-  public ResponseEntity<Map<String, Object>> handleIllegalState(
-      IllegalStateException e) {
+  public ResponseEntity<ApiResponse<Void>> handleIllegalState(
+      @NotNull IllegalStateException e
+  ) {
+    log.warn("Illegal state: {}", e.getMessage());
 
-    log.warn("Illegal state: {}", e.getMessage(), e);
+    ApiResponse<Void> response = ApiResponse.<Void>builder()
+        .success(false)
+        .message(e.getMessage())
+        .data(null)
+        .build();
 
     return ResponseEntity
         .status(HttpStatus.CONFLICT)
-        .body(Map.of(
-            STATUS, HttpStatus.CONFLICT.value(),
-            MESSAGE, e.getMessage()
-        ));
+        .body(response);
   }
 
   /**
@@ -74,7 +78,7 @@ public class GlobalExceptionHandler {
    */
   @ExceptionHandler(BadCredentialsException.class)
   public ResponseEntity<ApiResponse<Void>> handleBadCredentials(
-      BadCredentialsException e) {
+      @NotNull BadCredentialsException e) {
 
     log.warn("Authentication failed: {}", e.getMessage());
 
@@ -127,7 +131,7 @@ public class GlobalExceptionHandler {
    */
   @ExceptionHandler(AccessDeniedException.class)
   public ResponseEntity<ApiResponse<Void>> handleAccessDenied(
-      AccessDeniedException e) {
+      @NotNull AccessDeniedException e) {
 
     log.warn("Access denied: {}", e.getMessage());
 
@@ -139,6 +143,23 @@ public class GlobalExceptionHandler {
 
     return ResponseEntity
         .status(HttpStatus.FORBIDDEN)
+        .body(response);
+  }
+
+  @ExceptionHandler(EntityNotFoundException.class)
+  public ResponseEntity<ApiResponse<Void>> handleEntityNotFound(
+      @NotNull EntityNotFoundException e
+  ) {
+    log.warn("Resource not found: {}", e.getMessage());
+
+    ApiResponse<Void> response = ApiResponse.<Void>builder()
+        .success(false)
+        .message(e.getMessage())
+        .data(null)
+        .build();
+
+    return ResponseEntity
+        .status(HttpStatus.NOT_FOUND)
         .body(response);
   }
 }
