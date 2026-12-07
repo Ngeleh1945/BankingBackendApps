@@ -7,6 +7,7 @@ import java.util.Optional;
 import org.example.enums.EmployeeMessage;
 import org.example.repository.employee.EmployeeAccountRepository;
 import org.example.repository.employee.EmployeeRepository;
+import org.example.service.authorization.AuthorizationValidationService;
 import org.example.service.employee.EmployeeManagementService;
 import org.example.service.employee.implementation.EmployeeManagementServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
@@ -25,9 +26,11 @@ public class EmployeeManagementServiceTest {
 
   private EmployeeManagementService service;
 
+  private AuthorizationValidationService validatorService;
+
   @BeforeEach
   void setUp() {
-    service = new EmployeeManagementServiceImpl(repository, accountRepository);
+    service = new EmployeeManagementServiceImpl(repository, accountRepository, validatorService);
   }
 
   @Test

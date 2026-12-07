@@ -7,17 +7,19 @@ import java.util.List;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.example.dto.auth.LoginRequest;
-import org.example.dto.auth.LoginResult;
-import org.example.dto.auth.LogoutResponse;
-import org.example.dto.auth.RegisterRequest;
-import org.example.dto.auth.RegisterResponse;
-import org.example.dto.auth.ShowAccountEmployeeResponse;
+import org.example.dto.request.EmployeeAccountRequest;
+import org.example.dto.request.LoginRequest;
+import org.example.dto.request.RegisterRequest;
+import org.example.dto.response.LoginResult;
+import org.example.dto.response.LogoutResponse;
+import org.example.dto.response.RegisterResponse;
+import org.example.dto.response.ShowAccountEmployeeResponse;
 import org.example.dto.common.ApiResponse;
-import org.example.model.employee.EmployeeAccount;
-import org.example.service.employee.AuthEmployeeService;
-import org.example.service.jwt.JwtService;
-import org.example.service.session.RedisSessionService;
+import org.example.enums.EmployeeAccountMessage;
+import org.example.entity.EmployeeAccount;
+import org.example.service.AuthEmployeeService;
+import org.example.service.JwtService;
+import org.example.service.RedisSessionService;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
@@ -70,7 +72,7 @@ public class AuthEmployeeController {
 
     ApiResponse<RegisterResponse> apiResponse = ApiResponse.<RegisterResponse>builder()
         .success(true)
-        .message("Employee account registered successfully")
+        .message(EmployeeAccountMessage.REGISTER_SUCCESS.format(request.getEmployeeId()))
         .data(response)
         .build();
 
@@ -172,14 +174,14 @@ public class AuthEmployeeController {
   @PutMapping("/update/{employeeId}/role")
   public ResponseEntity<ApiResponse<EmployeeAccount>> updateRole(
       @PathVariable String employeeId,
-      @Valid @RequestBody EmployeeAccount request,
+      @Valid @RequestBody EmployeeAccountRequest request,
       @NotNull Authentication authentication
   ) {
     EmployeeAccount response = authEmployeeService.updateRole(employeeId, request, authentication);
 
     ApiResponse<EmployeeAccount> apiResponse = ApiResponse.<EmployeeAccount>builder()
         .success(true)
-        .message("Employee account role updated successfully")
+        .message(EmployeeAccountMessage.UPDATE_ROLE_SUCCESS.getDesc())
         .data(response)
         .build();
 

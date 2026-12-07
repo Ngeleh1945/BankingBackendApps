@@ -1,9 +1,11 @@
 package org.example.enums;
 
 import lombok.Getter;
+import org.jetbrains.annotations.Contract;
+import org.jetbrains.annotations.NotNull;
 
 /**
- * Messages and formatting templates for employee validation and registration operations.
+ * Enum representing different messages related to employee operations.
  */
 @Getter
 public enum EmployeeMessage {
@@ -19,12 +21,13 @@ public enum EmployeeMessage {
   }
 
   /**
-   * Formats the message description template using the provided arguments.
+   * Formats the message with the provided arguments.
    *
-   * @param args the arguments referenced by the format specifiers in the description
-   * @return the formatted message string
+   * @param args Arguments to be formatted into the message
+   * @return Formatted message string
    */
-  public String format(Object... args) {
+  @Contract(pure = true)
+  public @NotNull String format(Object... args) {
     return String.format(desc, args);
   }
 }

@@ -17,4 +17,14 @@ public enum TransactionType {
   TransactionType(String desc) {
     this.desc = desc;
   }
+
+  /**
+   * Formats the message description template using the provided arguments.
+   *
+   * @param args the arguments referenced by the format specifiers in the description
+   * @return the formatted message string
+   */
+  public String format(Object... args) {
+    return String.format(desc, args);
+  }
 }

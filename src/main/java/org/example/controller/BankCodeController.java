@@ -2,8 +2,8 @@ package org.example.controller;
 
 import java.util.List;
 import lombok.RequiredArgsConstructor;
-import org.example.dto.managementbank.ShowBankCode;
-import org.example.service.managementbank.BankCodeService;
+import org.example.dto.response.ShowBankCode;
+import org.example.service.BankCodeService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;

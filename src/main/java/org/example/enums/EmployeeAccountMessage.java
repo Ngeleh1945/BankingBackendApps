@@ -9,6 +9,7 @@ import lombok.Getter;
 public enum EmployeeAccountMessage {
   USERNAME_ALREADY_EXISTS("Account with username %s is already registered"),
   EMPLOYEE_ALREADY_HAS_ACCOUNT("Employee with ID %s already has an account"),
+  UPDATE_ROLE_SUCCESS("Employee account role updated successfully"),
   REGISTER_SUCCESS("Account with username %s has been successfully registered"),
   UNAUTHORIZED_ACTION("You do not have permission to %s this account");
 
