@@ -7,6 +7,9 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
@@ -29,28 +32,22 @@ public class SecurityConfig {
    *
    * @param httpSecurity The HttpSecurity object to configure web-based security.
    * @return The configured SecurityFilterChain instance.
-   * @throws Exception If an error occurs during security configuration.
    */
   @Bean
   public SecurityFilterChain filterChain(
-      HttpSecurity httpSecurity) throws Exception {
+      HttpSecurity httpSecurity) {
 
     httpSecurity
-        .csrf(csrf -> csrf.disable())
-        .cors(cors -> {})
+        .csrf(AbstractHttpConfigurer::disable)
         .authorizeHttpRequests(auth -> auth
-            .requestMatchers(
-                "/api/auth/login"
-            )
+            .requestMatchers("/api/auth/login")
             .permitAll()
             .anyRequest()
             .authenticated()
         )
         .exceptionHandling(exceptions -> exceptions
             .authenticationEntryPoint(
-                new HttpStatusEntryPoint(
-                    HttpStatus.UNAUTHORIZED
-                )
+                new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)
             )
         )
         .addFilterBefore(
@@ -59,5 +56,15 @@ public class SecurityConfig {
         );
 
     return httpSecurity.build();
+  }
+
+  /**
+   * Creates a BCrypt {@link PasswordEncoder} bean for encoding and verifying passwords.
+   *
+   * @return a {@link BCryptPasswordEncoder} instance
+   */
+  @Bean
+  public PasswordEncoder passwordEncoder() {
+    return new BCryptPasswordEncoder();
   }
 }

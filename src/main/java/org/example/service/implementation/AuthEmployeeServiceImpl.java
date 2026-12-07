@@ -20,10 +20,10 @@ import org.example.service.AuthorizationValidatorService;
 import org.example.service.JwtService;
 import org.example.service.RedisSessionService;
 import org.jetbrains.annotations.NotNull;
-import org.mindrot.jbcrypt.BCrypt;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 /**
@@ -35,6 +35,7 @@ public class AuthEmployeeServiceImpl implements AuthEmployeeService {
   private final EmployeeAccountRepository authRepository;
   private final RoleAccountRepository roleAccountRepository;
   private final JwtService jwtService;
+  private final PasswordEncoder passwordEncoder;
   private final RedisSessionService redisSessionService;
   private final AuthorizationValidatorService authorizationValidatorService;
 
@@ -61,15 +62,12 @@ public class AuthEmployeeServiceImpl implements AuthEmployeeService {
           ));
     }
 
-    String rawPassword = request.getPassword();
-    String hashedPassword = BCrypt.hashpw(rawPassword, BCrypt.gensalt());
-
-    request.setPassword(hashedPassword);
+    String hashedPassword = passwordEncoder.encode(request.getPassword());
 
     EmployeeAccount employeeAccount = new EmployeeAccount();
     employeeAccount.setEmployeeId(request.getEmployeeId());
     employeeAccount.setUsername(request.getUsername());
-    employeeAccount.setPassword(request.getPassword());
+    employeeAccount.setPassword(hashedPassword);
     employeeAccount.setRoleId(request.getRoleId());
     authRepository.save(employeeAccount);
 
@@ -90,7 +88,7 @@ public class AuthEmployeeServiceImpl implements AuthEmployeeService {
             LoginMessage.ACCOUNT_NOTFOUND.getDesc()
         ));
 
-    boolean valid = BCrypt.checkpw(password, user.getPassword());
+    boolean valid = passwordEncoder.matches(password, user.getPassword());
 
     if (!valid) {
       throw new BadCredentialsException(
