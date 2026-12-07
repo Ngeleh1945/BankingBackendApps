@@ -1,6 +1,8 @@
 package org.example.service;
 
 import java.math.BigDecimal;
+import org.example.dto.response.TransactionResponse;
+import org.springframework.security.core.Authentication;
 
 /**
  * Service interface for managing bank transactions.
@@ -29,7 +31,8 @@ public interface TransactionService {
    * @param accountNumber the account number
    * @param amount the amount to deposit
    */
-  void cashDeposit(String accountNumber, BigDecimal amount);
+  TransactionResponse cashDeposit(String accountNumber, BigDecimal amount,
+                                  Authentication authentication);
 
   /**
    * Deposits cash from a sender account to a receiver account.

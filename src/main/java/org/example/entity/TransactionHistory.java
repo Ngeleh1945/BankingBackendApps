@@ -1,11 +1,10 @@
 package org.example.entity;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
-import java.time.LocalDate;
+import java.time.Instant;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -32,5 +31,5 @@ public class TransactionHistory {
   private String transactionType;
   private String status;
   @CreationTimestamp
-  private LocalDate createdAt;
+  private Instant createdAt;
 }

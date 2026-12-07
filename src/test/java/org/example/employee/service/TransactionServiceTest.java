@@ -1,8 +1,8 @@
-package org.example.employee.service;
+package org.example.service.implementation;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.Mockito.any;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
@@ -11,17 +11,24 @@ import static org.mockito.Mockito.when;
 
 import java.math.BigDecimal;
 import java.util.Optional;
-import org.example.model.customer.BankAccount;
-import org.example.repository.customer.BankAccountRepository;
-import org.example.repository.managementbank.TransactionHistoryRepository;
-import org.example.service.managementbank.implementation.TransactionServiceImpl;
-import org.junit.jupiter.api.BeforeEach;
+import org.example.entity.BankAccount;
+import org.example.enums.TransactionMessage;
+import org.example.repository.BankAccountRepository;
+import org.example.repository.TransactionHistoryRepository;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.MockitoAnnotations;
+import org.mockito.junit.jupiter.MockitoExtension;
 
-public class TransactionServiceTest {
+@ExtendWith(MockitoExtension.class)
+class TransactionServiceTest {
+
+  private static final String SENDER_ACC = "112233";
+  private static final String RECEIVER_ACC = "223344";
+  private static final String NIK_SENDER = "123";
+  private static final String NIK_RECEIVER = "234";
+
   @Mock
   private BankAccountRepository bankAccountRepository;
 
@@ -31,95 +38,81 @@ public class TransactionServiceTest {
   @InjectMocks
   private TransactionServiceImpl transactionService;
 
-  @BeforeEach
-  void setUp() {
-    MockitoAnnotations.openMocks(this);
+  private BankAccount createAccount(String number, String type, String balance, String nik) {
+    BankAccount account = new BankAccount();
+    account.setAccountNumber(number);
+    account.setAccountType(type);
+    account.setBalance(new BigDecimal(balance));
+    account.setNik(nik);
+    return account;
   }
 
   @Test
   void testTransferSuccess() {
-    String senderAcc = "112233";
-    String receiveAcc = "223344";
     BigDecimal amount = new BigDecimal("50000");
+    BankAccount sender = createAccount( SENDER_ACC, "2", "150000", NIK_SENDER);
+    BankAccount receiver = createAccount(RECEIVER_ACC, "3", "50000", NIK_RECEIVER);
 
-    BankAccount sender = new BankAccount();
-    sender.setAccountId("MBUH");
-    sender.setAccountNumber(senderAcc);
-    sender.setBalance(new BigDecimal("150000"));
-    sender.setAccountType("2");
+    when(bankAccountRepository.findById(SENDER_ACC)).thenReturn(Optional.of(sender));
+    when(bankAccountRepository.findById(RECEIVER_ACC)).thenReturn(Optional.of(receiver));
 
-    BankAccount receiver = new BankAccount();
-    receiver.setAccountId("MBUH2");
-    receiver.setAccountNumber(receiveAcc);
-    receiver.setAccountType("3");
-    receiver.setBalance(new BigDecimal("50000"));
-
-
-    when(bankAccountRepository.findById(senderAcc)).thenReturn(Optional.of(sender));
-    when(bankAccountRepository.findById(receiveAcc)).thenReturn(Optional.of(receiver));
-
-    assertEquals(new BigDecimal("150000"), sender.getBalance());
-    assertEquals(new BigDecimal("50000"), receiver.getBalance());
-
-    transactionService.transfer(senderAcc, receiveAcc, amount);
+    transactionService.transfer(SENDER_ACC, RECEIVER_ACC, amount);
 
     assertEquals(new BigDecimal("100000"), sender.getBalance());
     assertEquals(new BigDecimal("100000"), receiver.getBalance());
 
+    verify(bankAccountRepository, times(2)).save(any());
     verify(transactionHistoryRepository, times(1)).save(any());
   }
 
   @Test
-  void testTransferFailed_InsyfficientBalance() {
-    String senderAcc = "112233";
-    String receiveAcc = "223344";
+  void testTransferFailed_InsufficientBalance() {
     BigDecimal amount = new BigDecimal("1500000");
+    BankAccount sender = createAccount(SENDER_ACC, "2", "150000", NIK_SENDER);
+    BankAccount receiver = createAccount(RECEIVER_ACC, "3", "50000", NIK_RECEIVER);
 
-    BankAccount sender = new BankAccount();
-    sender.setAccountId("MBUH");
-    sender.setAccountNumber(senderAcc);
-    sender.setBalance(new BigDecimal("150000"));
-    sender.setAccountType("2");
+    when(bankAccountRepository.findById(SENDER_ACC)).thenReturn(Optional.of(sender));
+    when(bankAccountRepository.findById(RECEIVER_ACC)).thenReturn(Optional.of(receiver));
 
-    BankAccount receiver = new BankAccount();
-    receiver.setAccountId("MBUH2");
-    receiver.setAccountNumber(receiveAcc);
-    receiver.setAccountType("3");
-    receiver.setBalance(new BigDecimal("50000"));
+    IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
+        () -> transactionService.transfer(SENDER_ACC, RECEIVER_ACC, amount));
 
-    assertThrows(IllegalArgumentException.class, () -> {
-      transactionService.transfer(senderAcc, receiveAcc, amount);
-    });
+    assertEquals(TransactionMessage.INSUFFICIENT_BALANCE.name(), ex.getMessage());
+    assertEquals(new BigDecimal("150000"), sender.getBalance());
+    assertEquals(new BigDecimal("50000"), receiver.getBalance());
 
+    verify(bankAccountRepository, never()).save(any());
+    verify(transactionHistoryRepository, never()).save(any());
+  }
+
+  @Test
+  void testTransferFailed_SenderNotFound() {
+    when(bankAccountRepository.findById(SENDER_ACC)).thenReturn(Optional.empty());
+
+    IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
+        () -> transactionService.transfer(SENDER_ACC, RECEIVER_ACC, new BigDecimal("50000")));
+
+    assertEquals(TransactionMessage.TRANSFER_FAILED_NOTFOUND.getDesc(), ex.getMessage());
+    verify(bankAccountRepository, never()).save(any());
     verify(transactionHistoryRepository, never()).save(any());
   }
 
   @Test
   void testTransferFailed_DatabaseErrorOnSave() {
-    String senderAcc = "112233";
-    String receiveAcc = "223344";
-    BigDecimal amount = new BigDecimal("1500000");
+    BigDecimal amount = new BigDecimal("50000");
+    BankAccount sender = createAccount(SENDER_ACC, "2", "150000", NIK_SENDER);
+    BankAccount receiver = createAccount(RECEIVER_ACC, "3", "50000", NIK_RECEIVER);
 
-    BankAccount sender = new BankAccount();
-    sender.setAccountId("MBUH");
-    sender.setAccountNumber(senderAcc);
-    sender.setBalance(new BigDecimal("150000"));
-    sender.setAccountType("2");
-
-    BankAccount receiver = new BankAccount();
-    receiver.setAccountId("MBUH2");
-    receiver.setAccountNumber(receiveAcc);
-    receiver.setAccountType("3");
-    receiver.setBalance(new BigDecimal("50000"));
-
+    when(bankAccountRepository.findById(SENDER_ACC)).thenReturn(Optional.of(sender));
+    when(bankAccountRepository.findById(RECEIVER_ACC)).thenReturn(Optional.of(receiver));
     doThrow(new RuntimeException("Database connection lost"))
         .when(transactionHistoryRepository)
         .save(any());
 
-    assertThrows(RuntimeException.class, () -> {
-      transactionService.transfer(senderAcc, receiveAcc, amount);
-    });
+    RuntimeException ex = assertThrows(RuntimeException.class,
+        () -> transactionService.transfer(SENDER_ACC, RECEIVER_ACC, amount));
 
-    verify(transactionHistoryRepository, never()).save(any());
+    assertEquals("Database connection lost", ex.getMessage());
+    verify(transactionHistoryRepository, times(1)).save(any());
   }
 }
