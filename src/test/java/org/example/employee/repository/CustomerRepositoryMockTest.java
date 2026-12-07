@@ -10,8 +10,9 @@ import static org.mockito.Mockito.when;
 
 import java.time.LocalDate;
 import java.util.Optional;
-import org.example.model.customer.Customer;
-import org.example.repository.customer.CustomerRepository;
+
+import org.example.entity.Customer;
+import org.example.repository.CustomerRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -19,7 +20,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 @ExtendWith(MockitoExtension.class)
-public class CustomerRepositoryMockTest {
+class CustomerRepositoryMockTest {
 
   @Mock
   private CustomerRepository customerRepository;
@@ -92,9 +93,7 @@ public class CustomerRepositoryMockTest {
     Optional<Customer> result = customerRepository.findById(nik);
 
     assertTrue(result.isPresent(), "Harusnya data ada");
-    assertEquals(fullName, result
-        .get()
-        .getFullName());
+    assertEquals(fullName, result.get().getFullName());
 
     verify(customerRepository, times(1)).findById(nik);
   }

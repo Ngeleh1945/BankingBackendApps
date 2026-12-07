@@ -5,11 +5,11 @@ import static org.mockito.Mockito.when;
 
 import java.util.Optional;
 import org.example.enums.EmployeeMessage;
-import org.example.repository.employee.EmployeeAccountRepository;
-import org.example.repository.employee.EmployeeRepository;
-import org.example.service.authorization.AuthorizationValidationService;
-import org.example.service.employee.EmployeeManagementService;
-import org.example.service.employee.implementation.EmployeeManagementServiceImpl;
+import org.example.repository.EmployeeAccountRepository;
+import org.example.repository.EmployeeRepository;
+import org.example.service.AuthorizationValidatorService;
+import org.example.service.EmployeeManagementService;
+import org.example.service.implementation.EmployeeManagementServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -26,7 +26,7 @@ public class EmployeeManagementServiceTest {
 
   private EmployeeManagementService service;
 
-  private AuthorizationValidationService validatorService;
+  private AuthorizationValidatorService validatorService;
 
   @BeforeEach
   void setUp() {

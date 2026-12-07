@@ -9,12 +9,11 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import org.example.constant.BankConstant;
-import org.example.dto.employee.AddEmployeeRequest;
-import org.example.dto.employee.AddEmployeeResponse;
-import org.example.model.employee.Employee;
-import org.example.repository.employee.EmployeeAccountRepository;
-import org.example.repository.employee.EmployeeRepository;
-import org.example.service.employee.implementation.EmployeeManagementServiceImpl;
+import org.example.dto.request.AddEmployeeRequest;
+import org.example.dto.response.AddEmployeeResponse;
+import org.example.entity.Employee;
+import org.example.repository.EmployeeRepository;
+import org.example.service.implementation.EmployeeManagementServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -28,9 +27,6 @@ class EmployeeManagementServiceTest {
     @Mock
     private EmployeeRepository repository;
 
-    @Mock
-    private EmployeeAccountRepository employeeAccountRepository;
-
     @InjectMocks
     private EmployeeManagementServiceImpl employeeService;
 
@@ -39,7 +35,8 @@ class EmployeeManagementServiceTest {
 
     @BeforeEach
     void setUp() {
-        request = AddEmployeeRequest.builder()
+        request = AddEmployeeRequest
+            .builder()
             .nik("12345")
             .fullName("Ahmad Sukandar")
             .placeOfBirth("Medan")

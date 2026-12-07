@@ -8,22 +8,20 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CyclicBarrier;
-import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.stream.Stream;
+
 import org.example.constant.BankConstant;
-import org.example.enums.EmployeeMessage;
-import org.example.model.employee.Employee;
-import org.example.repository.employee.EmployeeRepository;
-import org.example.service.employee.EmployeeManagementService;
-import org.jetbrains.annotations.NotNull;
+import org.example.entity.Employee;
+import org.example.repository.EmployeeRepository;
+import org.jspecify.annotations.NonNull;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;
-import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
+import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
+import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.transaction.PlatformTransactionManager;
@@ -37,41 +35,16 @@ import org.springframework.transaction.support.TransactionTemplate;
     replace = AutoConfigureTestDatabase.Replace.NONE
 )
 class EmployeeRepositoryTest {
-  @Autowired
-  private EmployeeRepository repository;
 
   @Autowired
-  EmployeeManagementService service;
+  private EmployeeRepository repository;
 
   @Autowired
   private PlatformTransactionManager transactionManager;
 
   @Test
   void shouldSaveEmployee() {
-    String employeeId = "BMR10";
-    String nik = "12345";
-    String fullName = "Mika";
-    String placeOfBirth = ("Semarang");
-    LocalDate dateOfBirth = LocalDate.of(1965, 6, 19);
-    String address = "Semarang";
-    String phoneNumber = "+625555565";
-    String posisiton = "Staff";
-    String bankName = BankConstant.bankName;
-    String accountNumber = ("26323232");
-    String npwp = ("11212");
-
-    Employee employee = new Employee();
-    employee.setEmployeeId(employeeId);
-    employee.setNik(nik);
-    employee.setFullName(fullName);
-    employee.setPlaceOfBirth(placeOfBirth);
-    employee.setDateOfBirth(dateOfBirth);
-    employee.setAddress(address);
-    employee.setPhoneNumber(phoneNumber);
-    employee.setPosition(posisiton);
-    employee.setBankNames(bankName);
-    employee.setAccountNumber(accountNumber);
-    employee.setNpwp(npwp);
+    Employee employee = createEmployee("BMR10", "12345");
 
     Employee saved = repository.saveAndFlush(employee);
 
@@ -85,17 +58,20 @@ class EmployeeRepositoryTest {
   @MethodSource("employeeWithNullField")
   void shouldFailWhenRequiredFieldIsNull(Employee employee) {
     assertThatThrownBy(() -> repository.saveAndFlush(employee))
-        .isInstanceOf(RuntimeException.class);
+        .isInstanceOf(DataIntegrityViolationException.class);
   }
 
-  static @NotNull Stream<Employee> employeeWithNullField(){
+  static @NonNull Stream<Employee> employeeWithNullField() {
     return Stream.of(
         createEmployee(null, "12345"),
         createEmployee("BRM10", null)
     );
   }
 
-  private static @NotNull Employee createEmployee(String employeeId, String nik) {
+  private static @NonNull Employee createEmployee(
+      String employeeId,
+      String nik
+  ) {
     Employee employee = new Employee();
 
     employee.setEmployeeId(employeeId);
@@ -114,7 +90,7 @@ class EmployeeRepositoryTest {
   }
 
   @Test
-  void shouldFindEmployeeById(){
+  void shouldFindEmployeeById() {
     Employee employee = createEmployee("BRM20", "11155");
 
     repository.saveAndFlush(employee);
@@ -140,7 +116,8 @@ class EmployeeRepositoryTest {
 
     repository.saveAndFlush(employee);
 
-    Employee existingEmployee = repository.findById("BRM20").orElseThrow();
+    Employee existingEmployee = repository.findById("BRM20")
+        .orElseThrow();
 
     existingEmployee.setFullName("Joko");
     existingEmployee.setAddress("Bandung");
@@ -152,7 +129,6 @@ class EmployeeRepositoryTest {
     assertThat(updated.getFullName()).isEqualTo("Joko");
     assertThat(updated.getAddress()).isEqualTo("Bandung");
     assertThat(updated.getPosition()).isEqualTo("Admin");
-
   }
 
   @Test
@@ -177,10 +153,12 @@ class EmployeeRepositoryTest {
 
   @Test
   @Transactional(propagation = Propagation.NOT_SUPPORTED)
-  void shouldAllowOnlyOneInsertWhenSameIdSubmittedConcurrently() throws Exception {
+  void shouldAllowOnlyOneInsertWhenSameIdSubmittedConcurrently()
+      throws Exception {
 
     String employeeId = "CT" + UUID.randomUUID()
-        .toString().replace("-", "");
+        .toString()
+        .replace("-", "");
 
     CyclicBarrier barrier = new CyclicBarrier(2);
 
@@ -191,59 +169,66 @@ class EmployeeRepositoryTest {
     Employee datas2 = createEmployee(employeeId, "52344");
 
     try {
-      try (ExecutorService executorService =
-               Executors.newFixedThreadPool(2)) {
+      try (var executorService = Executors.newFixedThreadPool(2)) {
 
-        Future<Boolean> threadA = executorService.submit(() -> {
-          try {
-            transactionTemplate.execute(status -> {
-              try {
-                barrier.await();
-              } catch (Exception e) {
-                throw new IllegalStateException(e);
-              }
+        Future<Boolean> threadA = executorService.submit(() ->
+            executeConcurrentInsert(
+                transactionTemplate,
+                barrier,
+                datas1
+            )
+        );
 
-              repository.saveAndFlush(datas1);
-              return null;
-            });
-
-            return true;
-
-          } catch (DataIntegrityViolationException e) {
-            return false;
-          }
-        });
-
-        Future<Boolean> threadB = executorService.submit(() -> {
-          try {
-            transactionTemplate.execute(status -> {
-              try {
-                barrier.await();
-              } catch (Exception e) {
-                throw new IllegalStateException(e);
-              }
-
-              repository.saveAndFlush(datas2);
-              return null;
-            });
-
-            return true;
-
-          } catch (DataIntegrityViolationException e) {
-            return false;
-          }
-        });
+        Future<Boolean> threadB = executorService.submit(() ->
+            executeConcurrentInsert(
+                transactionTemplate,
+                barrier,
+                datas2
+            )
+        );
 
         List<Boolean> result = List.of(
             threadA.get(),
             threadB.get()
         );
 
-        assertThat(result).containsExactlyInAnyOrder(true, false);
+        assertThat(result)
+            .containsExactlyInAnyOrder(true, false);
       }
 
     } finally {
       repository.deleteById(employeeId);
+      repository.flush();
+    }
+  }
+
+  private boolean executeConcurrentInsert(
+      @NonNull TransactionTemplate transactionTemplate,
+      CyclicBarrier barrier,
+      Employee employee
+  ) {
+    try {
+      transactionTemplate.execute(transactionStatus -> {
+        try {
+          barrier.await();
+        } catch (Exception exception) {
+          transactionStatus.setRollbackOnly();
+
+          throw new IllegalStateException(
+              "Concurrent execution synchronization failed.",
+              exception
+          );
+        }
+
+        repository.saveAndFlush(employee);
+
+        return null;
+      });
+
+      return true;
+
+    } catch (DataIntegrityViolationException _) {
+      return false;
     }
   }
 }

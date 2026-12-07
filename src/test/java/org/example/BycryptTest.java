@@ -1,20 +1,30 @@
 package org.example;
 
 import org.junit.jupiter.api.Test;
-import org.mindrot.jbcrypt.BCrypt;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
-public class BycryptTest {
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+
+class BycryptTest {
+
+    private final PasswordEncoder passwordEncoder =
+        new BCryptPasswordEncoder();
+
     @Test
-    void compareHash() {
-        String password = "Ngeleh1945";
+    void shouldEncodeAndMatchPassword() {
+        String rawPassword = "Password123!";
+        String encodedPassword = passwordEncoder.encode(rawPassword);
 
-        String oldHash = "$2a$10$oQDw5heCGxmuxRNmdoD.bugAPRd4Htu.nHAiVKmQCRD.KGAMdJhhK";
-        String newHash = BCrypt.hashpw(password, BCrypt.gensalt());
+        assertTrue(passwordEncoder.matches(
+            rawPassword,
+            encodedPassword
+        ));
 
-        System.out.println("Old Hash : " + oldHash);
-        System.out.println("New Hash : " + newHash);
-
-        System.out.println("Old Match : " + BCrypt.checkpw(password, oldHash));
-        System.out.println("New Match : " + BCrypt.checkpw(password, newHash));
+        assertFalse(passwordEncoder.matches(
+            "WrongPassword",
+            encodedPassword
+        ));
     }
 }
