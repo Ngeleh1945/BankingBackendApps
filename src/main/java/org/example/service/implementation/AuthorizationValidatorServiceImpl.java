@@ -1,8 +1,8 @@
 package org.example.service.implementation;
 
 import lombok.RequiredArgsConstructor;
-import org.example.enums.EmployeeAccountMessage;
 import org.example.entity.EmployeeAccount;
+import org.example.enums.EmployeeAccountMessage;
 import org.example.service.AuthorizationValidatorService;
 import org.example.service.RedisSessionService;
 import org.jetbrains.annotations.NotNull;
@@ -20,10 +20,35 @@ public class AuthorizationValidatorServiceImpl implements AuthorizationValidator
 
   @Override
   public void validateRolePermission(@NotNull Authentication authentication, String action) {
-    boolean hasPermission = authentication.getAuthorities().stream()
+    boolean hasPermission = authentication
+        .getAuthorities()
+        .stream()
         .anyMatch(grantedAuthority ->
-            grantedAuthority.getAuthority().equals("Admin")
-                || grantedAuthority.getAuthority().equals("Super Admin")
+            grantedAuthority
+                .getAuthority()
+                .equals("Admin")
+                || grantedAuthority
+                .getAuthority()
+                .equals("Super Admin")
+        );
+
+    if (!hasPermission) {
+      throw new AccessDeniedException(EmployeeAccountMessage.UNAUTHORIZED_ACTION.getDesc());
+    }
+  }
+
+  @Override
+  public void validateTransactionPermission(@NotNull Authentication authentication, String action) {
+    boolean hasPermission = authentication
+        .getAuthorities()
+        .stream()
+        .anyMatch(grantedAuthority ->
+            grantedAuthority
+                .getAuthority()
+                .equals("Super Admin")
+                || grantedAuthority
+                .getAuthority()
+                .equals("Admin Teller")
         );
 
     if (!hasPermission) {
