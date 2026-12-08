@@ -8,6 +8,7 @@ import org.example.service.RedisSessionService;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.stereotype.Service;
 
 /**
@@ -23,13 +24,9 @@ public class AuthorizationValidatorServiceImpl implements AuthorizationValidator
     boolean hasPermission = authentication
         .getAuthorities()
         .stream()
-        .anyMatch(grantedAuthority ->
-            grantedAuthority
-                .getAuthority()
-                .equals("Admin")
-                || grantedAuthority
-                .getAuthority()
-                .equals("Super Admin")
+        .map(GrantedAuthority::getAuthority)
+        .anyMatch(authority ->
+            "Admin".equals(authority) || "Super Admin".equals(authority)
         );
 
     if (!hasPermission) {
@@ -42,13 +39,9 @@ public class AuthorizationValidatorServiceImpl implements AuthorizationValidator
     boolean hasPermission = authentication
         .getAuthorities()
         .stream()
-        .anyMatch(grantedAuthority ->
-            grantedAuthority
-                .getAuthority()
-                .equals("Super Admin")
-                || grantedAuthority
-                .getAuthority()
-                .equals("Admin Teller")
+        .map(GrantedAuthority::getAuthority)
+        .anyMatch(authority ->
+            "Super Admin".equals(authority) || "Admin Teller".equals(authority)
         );
 
     if (!hasPermission) {
@@ -67,4 +60,3 @@ public class AuthorizationValidatorServiceImpl implements AuthorizationValidator
     }
   }
 }
-
