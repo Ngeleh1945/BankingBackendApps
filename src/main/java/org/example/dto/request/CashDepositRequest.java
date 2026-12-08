@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
+import org.springframework.security.core.Authentication;
 
 /**
  * Request payload for processing a cash deposit transaction.
@@ -12,8 +13,10 @@ import lombok.Setter;
 @Setter
 @Builder
 public class CashDepositRequest {
-  private String senderAccountNumber;
-  private String senderBank;
+  private String depositorIdentityNumber;
+  private String depositorName;
+  private String branchName;
+  private String description;
   private String receiverAccountNumber;
   private String receiverBank;
   private BigDecimal amount;

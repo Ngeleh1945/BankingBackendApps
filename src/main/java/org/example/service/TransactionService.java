@@ -31,7 +31,12 @@ public interface TransactionService {
    * @param accountNumber the account number
    * @param amount the amount to deposit
    */
-  TransactionResponse cashDeposit(String accountNumber, BigDecimal amount,
+  TransactionResponse cashDeposit(String depositorIdentityNumber,
+                                  String depositorName,
+                                  String branchName,
+                                  String description,
+                                  String accountNumber,
+                                  BigDecimal amount,
                                   Authentication authentication);
 
   /**

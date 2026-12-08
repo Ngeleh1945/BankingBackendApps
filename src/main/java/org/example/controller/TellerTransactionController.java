@@ -37,6 +37,10 @@ public class TellerTransactionController {
       Authentication authentication,
       @RequestBody CashDepositRequest request) {
     TransactionResponse response = transactionService.cashDeposit(
+        request.getDepositorIdentityNumber(),
+        request.getDepositorName(),
+        request.getBranchName(),
+        request.getDescription(),
         request.getReceiverAccountNumber(), request.getAmount(), authentication);
 
     ApiResponse<TransactionResponse> apiResponse = ApiResponse
