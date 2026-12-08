@@ -1,5 +1,6 @@
 package org.example.entity;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -22,6 +23,7 @@ import org.hibernate.annotations.CreationTimestamp;
 @Table(name = "transaction_history")
 public class TransactionHistory {
   @Id
+  @Column(name = "transaction_id", length = 39, nullable = false)
   private String transactionId;
   private String senderAccountNumber;
   private String senderBank;
