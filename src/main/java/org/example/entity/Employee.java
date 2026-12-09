@@ -1,10 +1,8 @@
 package org.example.entity;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import jakarta.persistence.UniqueConstraint;
 import java.time.Instant;
 import java.time.LocalDate;
 import lombok.AllArgsConstructor;
@@ -22,16 +20,10 @@ import org.hibernate.annotations.UpdateTimestamp;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(uniqueConstraints = {
-    @UniqueConstraint(
-        name = "uk_employee_nik",
-        columnNames = "nik"
-    )
-})
+@Table(name = "employee")
 public class Employee {
 
   @Id
-  @Column(name = "employee_id", length = 50, nullable = false)
   private String employeeId;
   private String nik;
   private String fullName;

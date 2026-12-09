@@ -1,6 +1,5 @@
 package org.example.entity;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -20,7 +19,6 @@ import lombok.Setter;
 @Table(name = "role")
 public class RoleAccount {
   @Id
-  @Column(name = "role_id", length = 3, nullable = false)
   private String roleId;
   private String description;
 }
