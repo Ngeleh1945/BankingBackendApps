@@ -11,7 +11,7 @@ import org.example.dto.response.LoginResult;
 import org.example.dto.response.RegisterResponse;
 import org.example.dto.response.ShowAccountEmployeeResponse;
 import org.example.entity.EmployeeAccount;
-import org.example.enums.EmployeeAccountMessage;
+import org.example.enums.AccountMessage;
 import org.example.enums.LoginMessage;
 import org.example.repository.EmployeeAccountRepository;
 import org.example.repository.RoleAccountRepository;
@@ -52,13 +52,13 @@ public class AuthEmployeeServiceImpl implements AuthEmployeeService {
 
     if (authRepository.existsById(request.getEmployeeId())) {
       throw new IllegalStateException(
-          EmployeeAccountMessage.EMPLOYEE_ALREADY_HAS_ACCOUNT.format(request.getEmployeeId()
+          AccountMessage.EMPLOYEE_ALREADY_HAS_ACCOUNT.format(request.getEmployeeId()
           ));
     }
 
     if (authRepository.existsByUsername(request.getUsername())) {
       throw new IllegalStateException(
-          EmployeeAccountMessage.USERNAME_ALREADY_EXISTS.format(request.getUsername()
+          AccountMessage.USERNAME_ALREADY_EXISTS.format(request.getUsername()
           ));
     }
 
@@ -141,7 +141,7 @@ public class AuthEmployeeServiceImpl implements AuthEmployeeService {
             LoginMessage.ACCOUNTWITHEMPLOYEEID_NOT_FOUND.format(employeeId)
         ));
 
-    authorizationValidatorService.validateRolePermission(authentication, "modify");
+    authorizationValidatorService.validateRolePermission(authentication, "modify account employee");
     authorizationValidatorService.validateAccountNotInUse(account, "modify", "account");
 
     account.setRoleId(request.getRoleId());
@@ -158,7 +158,7 @@ public class AuthEmployeeServiceImpl implements AuthEmployeeService {
             LoginMessage.ACCOUNTWITHEMPLOYEEID_NOT_FOUND.format(employeeId)
         ));
 
-    authorizationValidatorService.validateRolePermission(authentication, "delete");
+    authorizationValidatorService.validateRolePermission(authentication, "delete account employee");
     authorizationValidatorService.validateAccountNotInUse(account, "delete", "account");
 
     authRepository.delete(account);

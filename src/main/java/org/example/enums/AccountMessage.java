@@ -8,7 +8,7 @@ import lombok.RequiredArgsConstructor;
  */
 @Getter
 @RequiredArgsConstructor
-public enum EmployeeAccountMessage {
+public enum AccountMessage {
   USERNAME_ALREADY_EXISTS("Account with username %s is already registered"),
   EMPLOYEE_ALREADY_HAS_ACCOUNT("Employee with ID %s already has an account"),
   UPDATE_ROLE_SUCCESS("Employee account role updated successfully"),

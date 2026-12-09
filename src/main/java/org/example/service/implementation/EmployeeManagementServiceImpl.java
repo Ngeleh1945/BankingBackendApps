@@ -84,12 +84,12 @@ public class EmployeeManagementServiceImpl implements EmployeeManagementService 
     return repository
         .findAll()
         .stream()
-        .map(banks -> ShowEmployeeResponse
+        .map(employees -> ShowEmployeeResponse
             .builder()
-            .employeeId(banks.getEmployeeId())
-            .fullName(banks.getFullName())
-            .gender(banks.getGender())
-            .position(banks.getPosition())
+            .employeeId(employees.getEmployeeId())
+            .fullName(employees.getFullName())
+            .gender(employees.getGender())
+            .position(employees.getPosition())
             .build())
         .toList();
   }

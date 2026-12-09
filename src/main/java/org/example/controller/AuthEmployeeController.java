@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.example.dto.common.ApiResponse;
 import org.example.dto.request.EmployeeAccountRequest;
 import org.example.dto.request.LoginRequest;
 import org.example.dto.request.RegisterRequest;
@@ -14,12 +15,9 @@ import org.example.dto.response.LoginResult;
 import org.example.dto.response.LogoutResponse;
 import org.example.dto.response.RegisterResponse;
 import org.example.dto.response.ShowAccountEmployeeResponse;
-import org.example.dto.common.ApiResponse;
-import org.example.enums.EmployeeAccountMessage;
 import org.example.entity.EmployeeAccount;
+import org.example.enums.AccountMessage;
 import org.example.service.AuthEmployeeService;
-import org.example.service.JwtService;
-import org.example.service.RedisSessionService;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
@@ -47,8 +45,6 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class AuthEmployeeController {
   private final AuthEmployeeService authEmployeeService;
-  private final JwtService jwtService;
-  private final RedisSessionService sessionService;
 
   private static final String MESSAGE_KEY = "message";
   private static final String TOKEN = "accessToken";
@@ -70,9 +66,10 @@ public class AuthEmployeeController {
     RegisterResponse response = authEmployeeService
         .registerEmployeesAccount(request, authentication);
 
-    ApiResponse<RegisterResponse> apiResponse = ApiResponse.<RegisterResponse>builder()
+    ApiResponse<RegisterResponse> apiResponse = ApiResponse
+        .<RegisterResponse>builder()
         .success(true)
-        .message(EmployeeAccountMessage.REGISTER_SUCCESS.format(request.getEmployeeId()))
+        .message(AccountMessage.REGISTER_SUCCESS.format(request.getEmployeeId()))
         .data(response)
         .build();
 
@@ -122,7 +119,7 @@ public class AuthEmployeeController {
    * Wraps the retrieved list of employee account profiles within a standardized API response.
    *
    * @return a {@link ResponseEntity} containing an {@link ApiResponse} with a list of
-   *     {@link ShowAccountEmployeeResponse} objects
+   *                                {@link ShowAccountEmployeeResponse} objects
    */
   @GetMapping("/accounts")
   public ResponseEntity<ApiResponse<List<ShowAccountEmployeeResponse>>> getAllAccounts() {
@@ -144,7 +141,7 @@ public class AuthEmployeeController {
    *
    * @param employeeId the unique identifier of the employee whose account is being requested
    * @return a {@link ResponseEntity} containing a standard {@link ApiResponse}
-   *         with the retrieved {@link EmployeeAccount} data
+   *                                  with the retrieved {@link EmployeeAccount} data
    */
   @GetMapping("/account/{employeeId}")
   public ResponseEntity<ApiResponse<EmployeeAccount>> getAccountById(
@@ -152,7 +149,8 @@ public class AuthEmployeeController {
   ) {
     EmployeeAccount response = authEmployeeService.getAccountById(employeeId);
 
-    ApiResponse<EmployeeAccount> apiResponse = ApiResponse.<EmployeeAccount>builder()
+    ApiResponse<EmployeeAccount> apiResponse = ApiResponse
+        .<EmployeeAccount>builder()
         .success(true)
         .message("Account successfully retrieved")
         .data(response)
@@ -169,9 +167,9 @@ public class AuthEmployeeController {
    * @param authentication the current security authentication context
    *                       of the user performing the request
    * @return a {@link ResponseEntity} containing a standard {@link ApiResponse}
-   *         with the updated {@link EmployeeAccount} data
+   *                                  with the updated {@link EmployeeAccount} data
    */
-  @PutMapping("/update/{employeeId}/role")
+  @PutMapping("/{employeeId}/role")
   public ResponseEntity<ApiResponse<EmployeeAccount>> updateRole(
       @PathVariable String employeeId,
       @Valid @RequestBody EmployeeAccountRequest request,
@@ -179,9 +177,10 @@ public class AuthEmployeeController {
   ) {
     EmployeeAccount response = authEmployeeService.updateRole(employeeId, request, authentication);
 
-    ApiResponse<EmployeeAccount> apiResponse = ApiResponse.<EmployeeAccount>builder()
+    ApiResponse<EmployeeAccount> apiResponse = ApiResponse
+        .<EmployeeAccount>builder()
         .success(true)
-        .message(EmployeeAccountMessage.UPDATE_ROLE_SUCCESS.getDesc())
+        .message(AccountMessage.UPDATE_ROLE_SUCCESS.getDesc())
         .data(response)
         .build();
 
@@ -196,7 +195,7 @@ public class AuthEmployeeController {
    * @param authentication the security context used to verify whether
    *                       the current user is authorized to perform the deletion
    * @return a {@link ResponseEntity} containing a standard
-   *      {@link ApiResponse} confirming the deletion
+   *                       {@link ApiResponse} confirming the deletion
    */
   @DeleteMapping("/account/{employeeId}")
   public ResponseEntity<Void> deleteEmployeeAccount(
@@ -205,7 +204,9 @@ public class AuthEmployeeController {
   ) {
     authEmployeeService.deleteAccount(employeeId, authentication);
 
-    return ResponseEntity.noContent().build();
+    return ResponseEntity
+        .noContent()
+        .build();
   }
 
   /**

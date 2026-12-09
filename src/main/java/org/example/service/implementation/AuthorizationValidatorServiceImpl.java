@@ -2,7 +2,7 @@ package org.example.service.implementation;
 
 import lombok.RequiredArgsConstructor;
 import org.example.entity.EmployeeAccount;
-import org.example.enums.EmployeeAccountMessage;
+import org.example.enums.AccountMessage;
 import org.example.service.AuthorizationValidatorService;
 import org.example.service.RedisSessionService;
 import org.jetbrains.annotations.NotNull;
@@ -30,7 +30,7 @@ public class AuthorizationValidatorServiceImpl implements AuthorizationValidator
         );
 
     if (!hasPermission) {
-      throw new AccessDeniedException(EmployeeAccountMessage.UNAUTHORIZED_ACTION.getDesc());
+      throw new AccessDeniedException(AccountMessage.UNAUTHORIZED_ACTION.getDesc());
     }
   }
 
@@ -45,7 +45,7 @@ public class AuthorizationValidatorServiceImpl implements AuthorizationValidator
         );
 
     if (!hasPermission) {
-      throw new AccessDeniedException(EmployeeAccountMessage.UNAUTHORIZED_ACTION.getDesc());
+      throw new AccessDeniedException(AccountMessage.UNAUTHORIZED_ACTION.getDesc());
     }
   }
 
