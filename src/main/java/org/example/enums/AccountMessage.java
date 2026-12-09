@@ -1,11 +1,13 @@
 package org.example.enums;
 
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Messages and formatting templates for employee account operations.
  */
 @Getter
+@RequiredArgsConstructor
 public enum EmployeeAccountMessage {
   USERNAME_ALREADY_EXISTS("Account with username %s is already registered"),
   EMPLOYEE_ALREADY_HAS_ACCOUNT("Employee with ID %s already has an account"),
@@ -14,10 +16,6 @@ public enum EmployeeAccountMessage {
   UNAUTHORIZED_ACTION("You do not have permission to %s this account");
 
   private final String desc;
-
-  EmployeeAccountMessage(String desc) {
-    this.desc = desc;
-  }
 
   /**
    * Formats the message description template using the provided arguments.
