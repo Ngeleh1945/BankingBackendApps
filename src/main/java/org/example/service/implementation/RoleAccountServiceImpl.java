@@ -103,7 +103,8 @@ public class RoleAccountServiceImpl implements RoleAccountService {
         .mapToInt(id -> Integer.parseInt(id.substring(prefix.length())))
         .max()
         .orElse(0);
-    return prefix + (lastNumber + 1);
+
+    return prefix + String.format("%02d", lastNumber + 1);
   }
 }
 
