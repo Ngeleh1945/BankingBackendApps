@@ -19,8 +19,8 @@ import org.hibernate.annotations.UpdateTimestamp;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(name = "user_credential")
-public class UserCredential {
+@Table(name = "customer_credential")
+public class CustomerCredential {
   @Id
   private String credentialId;
   private String username;

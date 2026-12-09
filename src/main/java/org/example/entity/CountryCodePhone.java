@@ -19,13 +19,10 @@ import lombok.Setter;
 @NoArgsConstructor
 @Builder
 @Entity
-@Table(name = "countrycodesphone")
+@Table(name = "country_codes_phone")
 public class CountryCodePhone {
   @Id
-  @Column(name = "isocode")
   private String isoCode;
-  @Column(name = "country")
   private String country;
-  @Column(name = "countrytelephonecodes")
   private String countryTelephoneCodes;
 }

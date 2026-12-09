@@ -20,7 +20,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(name = "customer_records")
+@Table(name = "customers")
 public class Customer {
   @Id
   private String nik;

@@ -26,7 +26,7 @@ public class AuthorizationValidatorServiceImpl implements AuthorizationValidator
         .stream()
         .map(GrantedAuthority::getAuthority)
         .anyMatch(authority ->
-            "Admin".equals(authority) || "Super Admin".equals(authority)
+            "Admin CS".equals(authority) || "Super Admin".equals(authority)
         );
 
     if (!hasPermission) {
