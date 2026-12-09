@@ -235,7 +235,7 @@ public class TransactionServiceImpl implements TransactionService {
       String description
   ) {
     CashDeposit cashDeposit = new CashDeposit();
-    cashDeposit.setTransaction(transaction);
+    cashDeposit.setTransactionId(transaction);
     cashDeposit.setDepositorIdentityNumber(depositorIdentityNumber);
     cashDeposit.setDepositorName(depositorName);
     cashDeposit.setDepositSlipNumber(generateDepositSlipNumber());

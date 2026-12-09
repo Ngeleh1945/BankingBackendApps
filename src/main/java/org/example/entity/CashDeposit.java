@@ -37,7 +37,7 @@ public class CashDeposit {
       nullable = false,
       unique = true
   )
-  private TransactionHistory transaction;
+  private TransactionHistory transactionId;
 
   @Column(length = 35, nullable = false)
   private String depositorIdentityNumber;
