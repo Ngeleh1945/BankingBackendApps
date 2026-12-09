@@ -1,8 +1,10 @@
+
 package org.example.integration.repository;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.List;
+
 import org.example.dto.response.ShowBankCode;
 import org.example.entity.BankCode;
 import org.example.repository.BankCodeRepository;
@@ -18,7 +20,7 @@ import org.springframework.test.context.ActiveProfiles;
 @AutoConfigureTestDatabase(
     replace = AutoConfigureTestDatabase.Replace.NONE
 )
-class BankCodeRepositoryTest {
+class BankCodeRepositoryTest extends AbstractRepositoryTest {
 
   @Autowired
   private BankCodeRepository bankCodeRepository;
@@ -37,6 +39,7 @@ class BankCodeRepositoryTest {
     assertThat(saved.getCodeBank()).isEqualTo("002");
 
     BankCode found = bankCodeRepository.findById("002").orElse(null);
+
     assertThat(found).isNotNull();
     assertThat(found.getBankName()).isEqualTo("Bank Rakyat Indonesia");
     assertThat(found.getSwiftCode()).isEqualTo("BRINIDJA");
@@ -65,6 +68,7 @@ class BankCodeRepositoryTest {
     bankCodeRepository.save(bankCode3);
 
     Iterable<BankCode> all = bankCodeRepository.findAll();
+
     assertThat(all).hasSize(3);
   }
 
@@ -107,8 +111,8 @@ class BankCodeRepositoryTest {
     bankCode.setCodeBank("002");
     bankCode.setBankName("Bank Rakyat Indonesia");
     bankCode.setSwiftCode("BRINIDJA");
-    bankCodeRepository.save(bankCode);
 
+    bankCodeRepository.save(bankCode);
     bankCodeRepository.deleteById("002");
 
     assertThat(bankCodeRepository.findById("002")).isEmpty();
@@ -118,6 +122,7 @@ class BankCodeRepositoryTest {
   @DisplayName("Custom query returns empty list when no data")
   void findAllBankNameEmpty() {
     List<ShowBankCode> result = bankCodeRepository.findAllBankName();
+
     assertThat(result).isEmpty();
   }
 }
