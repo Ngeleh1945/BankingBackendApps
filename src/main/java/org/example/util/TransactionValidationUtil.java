@@ -19,8 +19,10 @@ public class TransactionValidationUtil {
    * @param amount transaction amount
    */
   public void validateAmount(@NonNull BigDecimal amount) {
-    if (amount.compareTo(MINIMUM_BALANCE) <= 0) {
-      throw new IllegalArgumentException(TransactionMessage.MINIMUM_TRANSACTION_AMOUNT.getDesc());
+    if (amount.compareTo(BigDecimal.ZERO) <= 0) {
+      throw new IllegalArgumentException(
+          TransactionMessage.MINIMUM_TRANSACTION_AMOUNT.getDesc()
+      );
     }
   }
 
@@ -30,11 +32,16 @@ public class TransactionValidationUtil {
    * @param account bank account
    * @param amount transaction amount
    */
-  public boolean validateMinimumBalance(
+  public void validateMinimumBalance(
       @NonNull BankAccount account,
-      BigDecimal amount
+      @NonNull BigDecimal amount
   ) {
-    BigDecimal minBalance = new BigDecimal("100000");
-    return account.getBalance().subtract(minBalance).compareTo(amount) < 0;
+    BigDecimal remainingBalance = account.getBalance().subtract(amount);
+
+    if (remainingBalance.compareTo(MINIMUM_BALANCE) < 0) {
+      throw new IllegalArgumentException(
+          TransactionMessage.INSUFFICIENT_BALANCE.getDesc()
+      );
+    }
   }
 }
