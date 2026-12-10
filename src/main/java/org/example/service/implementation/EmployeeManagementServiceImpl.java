@@ -9,14 +9,15 @@ import org.example.dto.request.AddEmployeeRequest;
 import org.example.dto.response.AddEmployeeResponse;
 import org.example.dto.response.GetEmployeeByIdResponse;
 import org.example.dto.response.ShowEmployeeResponse;
-import org.example.enums.EmployeeMessage;
 import org.example.entity.Employee;
 import org.example.entity.EmployeeAccount;
+import org.example.enums.EmployeeMessage;
 import org.example.repository.EmployeeAccountRepository;
 import org.example.repository.EmployeeRepository;
 import org.example.service.AuthorizationValidatorService;
 import org.example.service.EmployeeManagementService;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
@@ -142,7 +143,8 @@ public class EmployeeManagementServiceImpl implements EmployeeManagementService 
           return new IllegalArgumentException(messageNotFound(employeeId));
         });
 
-    return ShowEmployeeResponse.builder()
+    return ShowEmployeeResponse
+        .builder()
         .employeeId(employee.getEmployeeId())
         .fullName(employee.getFullName())
         .gender(employee.getGender())
@@ -161,11 +163,11 @@ public class EmployeeManagementServiceImpl implements EmployeeManagementService 
 
     EmployeeAccount account = employeeAccountRepository
         .findById(employeeId)
-            .orElseThrow(() -> {
-              return new IllegalArgumentException(
-                  "Employee with the specified employee id not found"
-              );
-            });
+        .orElseThrow(() -> {
+          return new IllegalArgumentException(
+              "Employee with the specified employee id not found"
+          );
+        });
 
 
     authorizationValidatorService.validateRolePermission(authentication, "delete");
@@ -178,7 +180,7 @@ public class EmployeeManagementServiceImpl implements EmployeeManagementService 
   @Transactional
   public AddEmployeeResponse update(
       String employeeId,
-      AddEmployeeRequest request,
+      @NonNull AddEmployeeRequest request,
       Authentication authentication
   ) {
     authorizationValidatorService.validateRolePermission(authentication, "modify");
