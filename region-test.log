@@ -1,0 +1,3426 @@
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper (file:/usr/share/maven/lib/guava.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[[1;34mINFO[m] Scanning for projects...
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m-----------------------< [0;36morg.example:BankingApp[0;1m >-----------------------[m
+[[1;34mINFO[m] [1mBuilding BankingApp 0.0.1-SNAPSHOT[m
+[[1;34mINFO[m] [1m--------------------------------[ jar ]---------------------------------[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-resources-plugin:3.5.0:resources[m [1m(default-resources)[m @ [36mBankingApp[0;1m ---[m
+[[1;34mINFO[m] Copying 1 resource from src/main/resources to target/classes
+[[1;34mINFO[m] Copying 2 resources from src/main/resources to target/classes
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-compiler-plugin:3.14.1:compile[m [1m(default-compile)[m @ [36mBankingApp[0;1m ---[m
+[[1;34mINFO[m] Nothing to compile - all classes are up to date.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-resources-plugin:3.5.0:testResources[m [1m(default-testResources)[m @ [36mBankingApp[0;1m ---[m
+[[1;34mINFO[m] Copying 2 resources from src/test/resources to target/test-classes
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-compiler-plugin:3.14.1:testCompile[m [1m(default-testCompile)[m @ [36mBankingApp[0;1m ---[m
+[[1;34mINFO[m] Nothing to compile - all classes are up to date.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-surefire-plugin:3.6.1:test[m [1m(default-test)[m @ [36mBankingApp[0;1m ---[m
+[[1;34mINFO[m] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[[1;34mINFO[m] 
+[[1;34mINFO[m] -------------------------------------------------------
+[[1;34mINFO[m]  T E S T S
+[[1;34mINFO[m] -------------------------------------------------------
+[[1;34mINFO[m] Running org.example.integration.repository.[1mRegionRepositoryTest[m
+02:12:30.034 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+02:12:30.077 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+02:12:30.127 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 2.0.5
+02:12:31.103 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.UnixSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+02:12:33.057 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+02:12:33.064 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+02:12:33.110 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.9.2
+  API Version: 1.56
+  Operating System: Ubuntu 24.04.1 LTS
+  Total Memory: 7910 MB
+02:12:33.277 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Creating container for image: testcontainers/ryuk:0.14.0
+02:12:33.305 [main] INFO org.testcontainers.utility.RegistryAuthLocator -- Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.14.0, configFile: /home/ngeleh1945/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /home/ngeleh1945/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+02:12:33.767 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 is starting: d7a5fb86ba680162c5131ba1936d9439d4d23588413b6d8e58d0e410d544fc07
+02:12:34.391 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 started in PT1.113909751S
+02:12:34.401 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+02:12:34.402 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+02:12:34.406 [main] INFO org.testcontainers.DockerClientFactory -- ✔︎ Docker server version should be at least 1.6.0
+02:12:34.417 [main] INFO tc.mysql:8.4 -- Creating container for image: mysql:8.4
+02:12:34.692 [main] INFO tc.mysql:8.4 -- Container mysql:8.4 is starting: faae0ec32a42d7afbb0d2249e1d88f0dd9e97271cae78cff3f152bef4a6d44ef
+02:12:34.943 [main] INFO tc.mysql:8.4 -- Waiting for database connection to become available at jdbc:mysql://localhost:32800/banking_test using query 'SELECT 1'
+02:12:50.672 [main] INFO tc.mysql:8.4 -- Container mysql:8.4 started in PT16.254622438S
+02:12:50.672 [main] INFO tc.mysql:8.4 -- Container is started (JDBC URL: jdbc:mysql://localhost:32800/banking_test)
+02:12:50.699 [main] INFO org.testcontainers.ext.ScriptUtils -- Executing database script from schema.sql
+02:12:51.658 [main] INFO org.testcontainers.ext.ScriptUtils -- Executed database script from schema.sql in 959 ms.
+02:12:52.493 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [org.example.integration.repository.RegionRepositoryTest]: RegionRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+02:12:52.500 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [org.example.integration.repository.AbstractRepositoryTest]: AbstractRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+02:12:54.280 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration org.example.Application for test class org.example.integration.repository.RegionRepositoryTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-10T02:12:57.062+07:00  INFO 13321 --- [           main] o.e.i.repository.RegionRepositoryTest    : Starting RegionRepositoryTest using Java 25.0.5.1 with PID 13321 (started by ngeleh1945 in /mnt/e/Belajar/Springboot/BankingApp)
+2026-12-10T02:12:57.065+07:00  INFO 13321 --- [           main] o.e.i.repository.RegionRepositoryTest    : The following 1 profile is active: "test"
+2026-12-10T02:13:00.868+07:00  INFO 13321 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-10T02:13:00.883+07:00  INFO 13321 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-10T02:13:02.389+07:00  INFO 13321 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 1453 ms. Found 11 JPA repository interfaces.
+2026-12-10T02:13:03.176+07:00  INFO 13321 --- [           main] com.zaxxer.hikari.HikariDataSource       : BankingAppTestPool - Starting...
+2026-12-10T02:13:03.525+07:00  INFO 13321 --- [           main] com.zaxxer.hikari.pool.HikariPool        : BankingAppTestPool - Added connection com.mysql.cj.jdbc.ConnectionImpl@f36f34d
+2026-12-10T02:13:03.532+07:00  INFO 13321 --- [           main] com.zaxxer.hikari.HikariDataSource       : BankingAppTestPool - Start completed.
+2026-12-10T02:13:04.174+07:00  INFO 13321 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-10T02:13:04.672+07:00  INFO 13321 --- [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.17.Final
+2026-12-10T02:13:07.983+07:00  INFO 13321 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-10T02:13:08.415+07:00  WARN 13321 --- [           main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-10T02:13:08.533+07:00  INFO 13321 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:32800/banking_test]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.4.13
+	Default catalog/schema: banking_test/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-10T02:13:14.664+07:00  INFO 13321 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-10T02:13:14.833+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    alter table cash_deposit 
+       drop 
+       foreign key FK7obog5g55gy38pljix5e3fk9y
+Hibernate: 
+    alter table cash_deposit 
+       drop 
+       foreign key FK7obog5g55gy38pljix5e3fk9y
+2026-12-10T02:13:14.867+07:00  WARN 13321 --- [           main] o.h.t.s.i.ExceptionHandlerLoggedImpl     : GenerationTarget encountered exception accepting command : Error executing DDL "
+    alter table cash_deposit 
+       drop 
+       foreign key FK7obog5g55gy38pljix5e3fk9y" via JDBC [Can't DROP 'FK7obog5g55gy38pljix5e3fk9y'; check that column/key exists]
+
+org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "
+    alter table cash_deposit 
+       drop 
+       foreign key FK7obog5g55gy38pljix5e3fk9y" via JDBC [Can't DROP 'FK7obog5g55gy38pljix5e3fk9y'; check that column/key exists]
+	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:91) ~[hibernate-core-7.4.17.Final.jar:7.4.17.Final]
+	at org.hibernate.tool.schema.internal.Helper.applySqlString(Helper.java:218) ~[hibernate-core-7.4.17.Final.jar:7.4.17.Final]
+	at org.hibernate.tool.schema.internal.Helper.applySqlStrings(Helper.java:204) ~[hibernate-core-7.4.17.Final.jar:7.4.17.Final]
+	at org.hibernate.tool.schema.internal.SchemaDropperImpl.applyConstraintDropping(SchemaDropperImpl.java:473) ~[hibernate-core-7.4.17.Final.jar:7.4.17.Final]
+	at org.hibernate.tool.schema.internal.SchemaDropperImpl.dropConstraintsTablesSequences(SchemaDropperImpl.java:237) ~[hibernate-core-7.4.17.Final.jar:7.4.17.Final]
+	at org.hibernate.tool.schema.internal.SchemaDropperImpl.dropFromMetadata(SchemaDropperImpl.java:210) ~[hibernate-core-7.4.17.Final.jar:7.4.17.Final]
+	at org.hibernate.tool.schema.internal.SchemaDropperImpl.performDrop(SchemaDropperImpl.java:182) ~[hibernate-core-7.4.17.Final.jar:7.4.17.Final]
+	at org.hibernate.tool.schema.internal.SchemaDropperImpl.doDrop(SchemaDropperImpl.java:152) ~[hibernate-core-7.4.17.Final.jar:7.4.17.Final]
+	at org.hibernate.tool.schema.internal.SchemaDropperImpl.doDrop(SchemaDropperImpl.java:112) ~[hibernate-core-7.4.17.Final.jar:7.4.17.Final]
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:227) ~[hibernate-core-7.4.17.Final.jar:7.4.17.Final]
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$1(SchemaManagementToolCoordinator.java:101) ~[hibernate-core-7.4.17.Final.jar:7.4.17.Final]
+	at java.base/java.util.HashMap.forEach(HashMap.java:1430) ~[na:na]
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:100) ~[hibernate-core-7.4.17.Final.jar:7.4.17.Final]
+	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:35) ~[hibernate-core-7.4.17.Final.jar:7.4.17.Final]
+	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:33) ~[hibernate-core-7.4.17.Final.jar:7.4.17.Final]
+	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:327) ~[hibernate-core-7.4.17.Final.jar:7.4.17.Final]
+	at org.hibernate.internal.SessionFactoryRegistry.instantiateSessionFactory(SessionFactoryRegistry.java:64) ~[hibernate-core-7.4.17.Final.jar:7.4.17.Final]
+	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:458) ~[hibernate-core-7.4.17.Final.jar:7.4.17.Final]
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1452) ~[hibernate-core-7.4.17.Final.jar:7.4.17.Final]
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:93) ~[spring-orm-7.1.0.jar:7.1.0]
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:443) ~[spring-orm-7.1.0.jar:7.1.0]
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:440) ~[spring-orm-7.1.0.jar:7.1.0]
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:416) ~[spring-orm-7.1.0.jar:7.1.0]
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:419) ~[spring-orm-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1875) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1824) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:601) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:523) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:346) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:344) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:203) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:978) ~[spring-context-7.1.0.jar:7.1.0]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:622) ~[spring-context-7.1.0.jar:7.1.0]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:742) ~[spring-boot-4.2.0.jar:4.2.0]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:431) ~[spring-boot-4.2.0.jar:4.2.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:309) ~[spring-boot-4.2.0.jar:4.2.0]
+	at org.springframework.boot.test.context.SpringBootContextLoader.lambda$loadContext$2(SpringBootContextLoader.java:143) ~[spring-boot-test-4.2.0.jar:4.2.0]
+	at org.springframework.util.function.ThrowingSupplier.get(ThrowingSupplier.java:58) ~[spring-core-7.1.0.jar:7.1.0]
+	at org.springframework.util.function.ThrowingSupplier.get(ThrowingSupplier.java:46) ~[spring-core-7.1.0.jar:7.1.0]
+	at org.springframework.boot.SpringApplication.withHook(SpringApplication.java:1454) ~[spring-boot-4.2.0.jar:4.2.0]
+	at org.springframework.boot.test.context.SpringBootContextLoader$ContextLoaderHook.run(SpringBootContextLoader.java:588) ~[spring-boot-test-4.2.0.jar:4.2.0]
+	at org.springframework.boot.test.context.SpringBootContextLoader.loadContext(SpringBootContextLoader.java:143) ~[spring-boot-test-4.2.0.jar:4.2.0]
+	at org.springframework.boot.test.context.SpringBootContextLoader.loadContext(SpringBootContextLoader.java:102) ~[spring-boot-test-4.2.0.jar:4.2.0]
+	at org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.loadContextInternal(DefaultCacheAwareContextLoaderDelegate.java:247) ~[spring-test-7.1.0.jar:7.1.0]
+	at org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.lambda$loadContext$0(DefaultCacheAwareContextLoaderDelegate.java:167) ~[spring-test-7.1.0.jar:7.1.0]
+	at org.springframework.test.context.cache.DefaultContextCache.put(DefaultContextCache.java:214) ~[spring-test-7.1.0.jar:7.1.0]
+	at org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.loadContext(DefaultCacheAwareContextLoaderDelegate.java:160) ~[spring-test-7.1.0.jar:7.1.0]
+	at org.springframework.test.context.support.DefaultTestContext.getApplicationContext(DefaultTestContext.java:128) ~[spring-test-7.1.0.jar:7.1.0]
+	at org.springframework.test.context.support.DependencyInjectionTestExecutionListener.injectDependencies(DependencyInjectionTestExecutionListener.java:156) ~[spring-test-7.1.0.jar:7.1.0]
+	at org.springframework.test.context.support.DependencyInjectionTestExecutionListener.prepareTestInstance(DependencyInjectionTestExecutionListener.java:111) ~[spring-test-7.1.0.jar:7.1.0]
+	at org.springframework.test.context.TestContextManager.prepareTestInstance(TestContextManager.java:260) ~[spring-test-7.1.0.jar:7.1.0]
+	at org.springframework.test.context.junit.jupiter.SpringExtension.postProcessTestInstance(SpringExtension.java:245) ~[spring-test-7.1.0.jar:7.1.0]
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$invokeTestInstancePostProcessors$1(ClassBasedTestDescriptor.java:423) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.executeAndMaskThrowable(ClassBasedTestDescriptor.java:428) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$invokeTestInstancePostProcessors$0(ClassBasedTestDescriptor.java:422) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:186) ~[na:na]
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214) ~[na:na]
+	at java.base/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:197) ~[na:na]
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214) ~[na:na]
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1716) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:570) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:560) ~[na:na]
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:153) ~[na:na]
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:176) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:265) ~[na:na]
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:632) ~[na:na]
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.invokeTestInstancePostProcessors(ClassBasedTestDescriptor.java:422) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$instantiateAndPostProcessTestInstance$0(ClassBasedTestDescriptor.java:334) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.instantiateAndPostProcessTestInstance(ClassBasedTestDescriptor.java:333) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$testInstancesProvider$1(ClassBasedTestDescriptor.java:322) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at java.base/java.util.Optional.orElseGet(Optional.java:364) ~[na:na]
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$testInstancesProvider$0(ClassBasedTestDescriptor.java:321) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.TestInstancesProvider.getTestInstances(TestInstancesProvider.java:27) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$prepare$0(TestMethodTestDescriptor.java:127) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.prepare(TestMethodTestDescriptor.java:126) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.prepare(TestMethodTestDescriptor.java:70) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$prepare$0(NodeTestTask.java:144) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.prepare(NodeTestTask.java:144) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:110) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:256) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:228) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:189) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:109) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:168) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:137) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:126) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:66) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:65) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
+	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125) ~[surefire-api-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68) ~[surefire-junit-platform-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54) ~[surefire-junit-platform-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:334) ~[surefire-junit-platform-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:304) ~[surefire-junit-platform-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:251) ~[surefire-junit-platform-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:409) ~[surefire-booter-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:190) ~[surefire-booter-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:547) ~[surefire-booter-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:535) ~[surefire-booter-3.6.1.jar:3.6.1]
+Caused by: java.sql.SQLSyntaxErrorException: Can't DROP 'FK7obog5g55gy38pljix5e3fk9y'; check that column/key exists
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112) ~[mysql-connector-j-26.10.0.jar:26.10.0]
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114) ~[mysql-connector-j-26.10.0.jar:26.10.0]
+	at com.mysql.cj.jdbc.StatementImpl.executeInternal(StatementImpl.java:839) ~[mysql-connector-j-26.10.0.jar:26.10.0]
+	at com.mysql.cj.jdbc.StatementImpl.execute(StatementImpl.java:687) ~[mysql-connector-j-26.10.0.jar:26.10.0]
+	at com.zaxxer.hikari.pool.ProxyStatement.execute(ProxyStatement.java:95) ~[HikariCP-7.1.0.jar:na]
+	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java) ~[HikariCP-7.1.0.jar:na]
+	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:86) ~[hibernate-core-7.4.17.Final.jar:7.4.17.Final]
+	... 131 common frames omitted
+
+2026-12-10T02:13:14.880+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    drop table if exists bank_accounts
+Hibernate: 
+    drop table if exists bank_accounts
+2026-12-10T02:13:14.935+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    drop table if exists bank_code
+Hibernate: 
+    drop table if exists bank_code
+2026-12-10T02:13:14.967+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    drop table if exists cash_deposit
+Hibernate: 
+    drop table if exists cash_deposit
+2026-12-10T02:13:14.999+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    drop table if exists country_codes_phone
+Hibernate: 
+    drop table if exists country_codes_phone
+2026-12-10T02:13:15.010+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    drop table if exists customer_credential
+Hibernate: 
+    drop table if exists customer_credential
+2026-12-10T02:13:15.025+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    drop table if exists customers
+Hibernate: 
+    drop table if exists customers
+2026-12-10T02:13:15.033+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    drop table if exists employee
+Hibernate: 
+    drop table if exists employee
+2026-12-10T02:13:15.064+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    drop table if exists employee_accounts
+Hibernate: 
+    drop table if exists employee_accounts
+2026-12-10T02:13:15.100+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    drop table if exists region
+Hibernate: 
+    drop table if exists region
+2026-12-10T02:13:15.130+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    drop table if exists role
+Hibernate: 
+    drop table if exists role
+2026-12-10T02:13:15.163+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    drop table if exists transaction_history
+Hibernate: 
+    drop table if exists transaction_history
+2026-12-10T02:13:15.224+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    create table bank_accounts (
+        balance decimal(38,2) not null,
+        account_number varchar(255) not null,
+        account_type varchar(255),
+        nik varchar(255),
+        primary key (account_number)
+    ) engine=InnoDB
+Hibernate: 
+    create table bank_accounts (
+        balance decimal(38,2) not null,
+        account_number varchar(255) not null,
+        account_type varchar(255),
+        nik varchar(255),
+        primary key (account_number)
+    ) engine=InnoDB
+2026-12-10T02:13:15.277+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    create table bank_code (
+        bank_name varchar(255),
+        code_bank varchar(255) not null,
+        swift_code varchar(255),
+        primary key (code_bank)
+    ) engine=InnoDB
+Hibernate: 
+    create table bank_code (
+        bank_name varchar(255),
+        code_bank varchar(255) not null,
+        swift_code varchar(255),
+        primary key (code_bank)
+    ) engine=InnoDB
+2026-12-10T02:13:15.325+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    create table cash_deposit (
+        created_at datetime(6) not null,
+        depositor_identity_number varchar(35) not null,
+        deposit_id varchar(36) not null,
+        teller_id varchar(36) not null,
+        transaction_id VARCHAR(39) not null,
+        deposit_slip_number varchar(50) not null,
+        branch_name varchar(100) not null,
+        depositor_name varchar(255) not null,
+        description varchar(255) not null,
+        primary key (deposit_id)
+    ) engine=InnoDB
+Hibernate: 
+    create table cash_deposit (
+        created_at datetime(6) not null,
+        depositor_identity_number varchar(35) not null,
+        deposit_id varchar(36) not null,
+        teller_id varchar(36) not null,
+        transaction_id VARCHAR(39) not null,
+        deposit_slip_number varchar(50) not null,
+        branch_name varchar(100) not null,
+        depositor_name varchar(255) not null,
+        description varchar(255) not null,
+        primary key (deposit_id)
+    ) engine=InnoDB
+2026-12-10T02:13:15.383+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    create table country_codes_phone (
+        country varchar(255),
+        country_telephone_codes varchar(255),
+        iso_code varchar(255) not null,
+        primary key (iso_code)
+    ) engine=InnoDB
+Hibernate: 
+    create table country_codes_phone (
+        country varchar(255),
+        country_telephone_codes varchar(255),
+        iso_code varchar(255) not null,
+        primary key (iso_code)
+    ) engine=InnoDB
+2026-12-10T02:13:15.426+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    create table customer_credential (
+        created_at datetime(6) not null,
+        updated_at datetime(6) not null,
+        credential_id varchar(255) not null,
+        nik varchar(255),
+        password varchar(255),
+        service_type varchar(255),
+        username varchar(255),
+        primary key (credential_id)
+    ) engine=InnoDB
+Hibernate: 
+    create table customer_credential (
+        created_at datetime(6) not null,
+        updated_at datetime(6) not null,
+        credential_id varchar(255) not null,
+        nik varchar(255),
+        password varchar(255),
+        service_type varchar(255),
+        username varchar(255),
+        primary key (credential_id)
+    ) engine=InnoDB
+2026-12-10T02:13:15.468+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    create table customers (
+        date_of_birth date,
+        created_at datetime(6) not null,
+        updated_at datetime(6) not null,
+        current_address varchar(255),
+        email_address varchar(255),
+        full_name varchar(255),
+        gender varchar(255),
+        identity_address varchar(255),
+        marital_status varchar(255),
+        mother_maiden_name varchar(255),
+        nationality varchar(255),
+        nik varchar(255) not null,
+        phone_number varchar(255),
+        place_of_birth varchar(255),
+        primary key (nik)
+    ) engine=InnoDB
+Hibernate: 
+    create table customers (
+        date_of_birth date,
+        created_at datetime(6) not null,
+        updated_at datetime(6) not null,
+        current_address varchar(255),
+        email_address varchar(255),
+        full_name varchar(255),
+        gender varchar(255),
+        identity_address varchar(255),
+        marital_status varchar(255),
+        mother_maiden_name varchar(255),
+        nationality varchar(255),
+        nik varchar(255) not null,
+        phone_number varchar(255),
+        place_of_birth varchar(255),
+        primary key (nik)
+    ) engine=InnoDB
+2026-12-10T02:13:15.515+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    create table employee (
+        date_of_birth date,
+        created_at datetime(6) not null,
+        updated_at datetime(6) not null,
+        account_number varchar(255),
+        address varchar(255),
+        bank_names varchar(255),
+        employee_id varchar(255) not null,
+        full_name varchar(255),
+        gender varchar(255),
+        nik varchar(255),
+        npwp varchar(255),
+        phone_number varchar(255),
+        place_of_birth varchar(255),
+        position varchar(255),
+        primary key (employee_id)
+    ) engine=InnoDB
+Hibernate: 
+    create table employee (
+        date_of_birth date,
+        created_at datetime(6) not null,
+        updated_at datetime(6) not null,
+        account_number varchar(255),
+        address varchar(255),
+        bank_names varchar(255),
+        employee_id varchar(255) not null,
+        full_name varchar(255),
+        gender varchar(255),
+        nik varchar(255),
+        npwp varchar(255),
+        phone_number varchar(255),
+        place_of_birth varchar(255),
+        position varchar(255),
+        primary key (employee_id)
+    ) engine=InnoDB
+2026-12-10T02:13:15.559+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    create table employee_accounts (
+        role_id varchar(3) not null,
+        created_at datetime(6) not null,
+        updated_at datetime(6) not null,
+        employee_id varchar(50) not null,
+        password varchar(255),
+        username varchar(255),
+        primary key (employee_id)
+    ) engine=InnoDB
+Hibernate: 
+    create table employee_accounts (
+        role_id varchar(3) not null,
+        created_at datetime(6) not null,
+        updated_at datetime(6) not null,
+        employee_id varchar(50) not null,
+        password varchar(255),
+        username varchar(255),
+        primary key (employee_id)
+    ) engine=InnoDB
+2026-12-10T02:13:15.628+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    create table region (
+        city varchar(255),
+        country varchar(255),
+        district varchar(255),
+        region_code varchar(255) not null,
+        state varchar(255),
+        sub_district varchar(255),
+        primary key (region_code)
+    ) engine=InnoDB
+Hibernate: 
+    create table region (
+        city varchar(255),
+        country varchar(255),
+        district varchar(255),
+        region_code varchar(255) not null,
+        state varchar(255),
+        sub_district varchar(255),
+        primary key (region_code)
+    ) engine=InnoDB
+2026-12-10T02:13:15.669+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    create table role (
+        description varchar(255),
+        role_id varchar(255) not null,
+        primary key (role_id)
+    ) engine=InnoDB
+Hibernate: 
+    create table role (
+        description varchar(255),
+        role_id varchar(255) not null,
+        primary key (role_id)
+    ) engine=InnoDB
+2026-12-10T02:13:15.709+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    create table transaction_history (
+        amount decimal(38,2),
+        created_at datetime(6) not null,
+        transaction_id varchar(39) not null,
+        receiver_account_number varchar(255),
+        receiver_bank varchar(255),
+        sender_account_number varchar(255),
+        sender_bank varchar(255),
+        status varchar(255),
+        transaction_type varchar(255),
+        primary key (transaction_id)
+    ) engine=InnoDB
+Hibernate: 
+    create table transaction_history (
+        amount decimal(38,2),
+        created_at datetime(6) not null,
+        transaction_id varchar(39) not null,
+        receiver_account_number varchar(255),
+        receiver_bank varchar(255),
+        sender_account_number varchar(255),
+        sender_bank varchar(255),
+        status varchar(255),
+        transaction_type varchar(255),
+        primary key (transaction_id)
+    ) engine=InnoDB
+2026-12-10T02:13:15.751+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    alter table cash_deposit 
+       add constraint UK2r88c26c6g8u3a918cfbh4692 unique (transaction_id)
+Hibernate: 
+    alter table cash_deposit 
+       add constraint UK2r88c26c6g8u3a918cfbh4692 unique (transaction_id)
+2026-12-10T02:13:15.785+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    alter table employee_accounts 
+       add constraint uk_employee_accounts_username unique (username)
+Hibernate: 
+    alter table employee_accounts 
+       add constraint uk_employee_accounts_username unique (username)
+2026-12-10T02:13:15.815+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    alter table cash_deposit 
+       add constraint FK7obog5g55gy38pljix5e3fk9y 
+       foreign key (transaction_id) 
+       references transaction_history (transaction_id)
+Hibernate: 
+    alter table cash_deposit 
+       add constraint FK7obog5g55gy38pljix5e3fk9y 
+       foreign key (transaction_id) 
+       references transaction_history (transaction_id)
+2026-12-10T02:13:15.943+07:00  INFO 13321 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-10T02:13:16.384+07:00  INFO 13321 --- [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-10T02:13:20.280+07:00  INFO 13321 --- [           main] o.e.i.repository.RegionRepositoryTest    : Started RegionRepositoryTest in 25.341 seconds (process running for 52.964)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/home/ngeleh1945/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-10T02:13:21.436+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:21.642+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:21.645+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:21.648+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:21.651+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:21.655+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:21.916+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:21.933+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:21.936+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:21.938+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:21.941+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:21.943+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:21.950+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        distinct r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.country=? 
+        and r1_0.state=? 
+        and r1_0.city=? 
+        and r1_0.district=? 
+    order by
+        r1_0.sub_district
+Hibernate: 
+    select
+        distinct r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.country=? 
+        and r1_0.state=? 
+        and r1_0.city=? 
+        and r1_0.district=? 
+    order by
+        r1_0.sub_district
+2026-12-10T02:13:22.390+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:22.463+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:22.524+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:22.527+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:22.530+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:22.534+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:22.537+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:22.540+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:22.583+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:22.586+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:22.589+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:22.591+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:22.594+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:22.597+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:22.599+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0
+2026-12-10T02:13:22.670+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:22.745+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:22.748+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:22.751+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:22.756+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:22.759+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:22.761+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:22.765+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:22.768+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:22.772+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:22.774+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:22.777+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:22.780+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:22.784+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        distinct r1_0.city 
+    from
+        region r1_0 
+    where
+        r1_0.country=? 
+        and r1_0.state=? 
+    order by
+        r1_0.city
+Hibernate: 
+    select
+        distinct r1_0.city 
+    from
+        region r1_0 
+    where
+        r1_0.country=? 
+        and r1_0.state=? 
+    order by
+        r1_0.city
+2026-12-10T02:13:22.862+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:22.866+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:22.869+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:22.871+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:22.874+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:22.878+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:22.888+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:22.893+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:22.896+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:22.898+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:22.901+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:22.906+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:22.915+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        distinct r1_0.district 
+    from
+        region r1_0 
+    where
+        r1_0.country=? 
+        and r1_0.state=? 
+        and r1_0.city=? 
+    order by
+        r1_0.district
+Hibernate: 
+    select
+        distinct r1_0.district 
+    from
+        region r1_0 
+    where
+        r1_0.country=? 
+        and r1_0.state=? 
+        and r1_0.city=? 
+    order by
+        r1_0.district
+2026-12-10T02:13:23.049+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        distinct r1_0.city 
+    from
+        region r1_0 
+    order by
+        r1_0.city
+Hibernate: 
+    select
+        distinct r1_0.city 
+    from
+        region r1_0 
+    order by
+        r1_0.city
+2026-12-10T02:13:23.097+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.100+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.103+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.106+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.109+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.111+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.118+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.124+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.126+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.129+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.132+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.135+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.137+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        distinct r1_0.city 
+    from
+        region r1_0 
+    order by
+        r1_0.city
+Hibernate: 
+    select
+        distinct r1_0.city 
+    from
+        region r1_0 
+    order by
+        r1_0.city
+2026-12-10T02:13:23.213+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.221+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.225+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.246+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.249+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.255+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.259+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.264+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.266+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.268+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.270+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.272+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.277+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        distinct r1_0.city 
+    from
+        region r1_0 
+    where
+        r1_0.country=? 
+        and r1_0.state=? 
+    order by
+        r1_0.city
+Hibernate: 
+    select
+        distinct r1_0.city 
+    from
+        region r1_0 
+    where
+        r1_0.country=? 
+        and r1_0.state=? 
+    order by
+        r1_0.city
+2026-12-10T02:13:23.367+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.442+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.445+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.448+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.451+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.456+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.460+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.481+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.485+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.488+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.490+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.492+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.495+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.516+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        distinct r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.country=? 
+        and r1_0.state=? 
+        and r1_0.city=? 
+        and r1_0.district=? 
+    order by
+        r1_0.sub_district
+Hibernate: 
+    select
+        distinct r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.country=? 
+        and r1_0.state=? 
+        and r1_0.city=? 
+        and r1_0.district=? 
+    order by
+        r1_0.sub_district
+2026-12-10T02:13:23.589+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.591+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.594+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.597+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.600+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.604+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.608+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.613+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.615+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.618+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.620+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.623+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.629+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        distinct r1_0.state 
+    from
+        region r1_0 
+    where
+        r1_0.country=? 
+    order by
+        r1_0.state
+Hibernate: 
+    select
+        distinct r1_0.state 
+    from
+        region r1_0 
+    where
+        r1_0.country=? 
+    order by
+        r1_0.state
+2026-12-10T02:13:23.691+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.695+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.697+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.700+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.702+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.705+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.708+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.710+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.712+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.714+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.716+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.721+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.723+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        distinct r1_0.state 
+    from
+        region r1_0 
+    where
+        r1_0.country=? 
+    order by
+        r1_0.state
+Hibernate: 
+    select
+        distinct r1_0.state 
+    from
+        region r1_0 
+    where
+        r1_0.country=? 
+    order by
+        r1_0.state
+2026-12-10T02:13:23.778+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.780+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.782+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.785+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.788+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.790+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.796+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.799+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.801+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.802+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.804+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.806+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.808+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        distinct r1_0.country 
+    from
+        region r1_0 
+    order by
+        r1_0.country
+Hibernate: 
+    select
+        distinct r1_0.country 
+    from
+        region r1_0 
+    order by
+        r1_0.country
+2026-12-10T02:13:23.872+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.876+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.879+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.881+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.884+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.886+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+Hibernate: 
+    select
+        r1_0.region_code,
+        r1_0.city,
+        r1_0.country,
+        r1_0.district,
+        r1_0.state,
+        r1_0.sub_district 
+    from
+        region r1_0 
+    where
+        r1_0.region_code=?
+2026-12-10T02:13:23.891+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.894+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.896+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.897+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.899+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.901+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        region
+        (city, country, district, state, sub_district, region_code) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-10T02:13:23.903+07:00 DEBUG 13321 --- [           main] org.hibernate.SQL                        : 
+    select
+        distinct r1_0.district 
+    from
+        region r1_0 
+    where
+        r1_0.country=? 
+        and r1_0.state=? 
+        and r1_0.city=? 
+    order by
+        r1_0.district
+Hibernate: 
+    select
+        distinct r1_0.district 
+    from
+        region r1_0 
+    where
+        r1_0.country=? 
+        and r1_0.state=? 
+        and r1_0.city=? 
+    order by
+        r1_0.district
+[[1;34mINFO[m] [1;32mTests run: [0;1;32m16[m, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 54.65 s -- in org.example.integration.repository.[1mRegionRepositoryTest[m
+2026-12-10T02:13:24.528+07:00  INFO 13321 --- [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-10T02:13:24.531+07:00 DEBUG 13321 --- [ionShutdownHook] org.hibernate.SQL                        : 
+    alter table cash_deposit 
+       drop 
+       foreign key FK7obog5g55gy38pljix5e3fk9y
+Hibernate: 
+    alter table cash_deposit 
+       drop 
+       foreign key FK7obog5g55gy38pljix5e3fk9y
+2026-12-10T02:13:24.534+07:00  WARN 13321 --- [ionShutdownHook] com.zaxxer.hikari.pool.PoolBase          : BankingAppTestPool - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@f36f34d (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+[[1;31mERROR[m] Surefire is going to kill self fork JVM. The exit has elapsed 30 seconds after System.exit(0).
+[[1;34mINFO[m] 
+[[1;34mINFO[m] Results:
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1;32mTests run: 16, Failures: 0, Errors: 0, Skipped: 0[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] [1;32mBUILD SUCCESS[m
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] Total time:  01:32 min
+[[1;34mINFO[m] Finished at: 2026-12-10T02:13:54+07:00
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m

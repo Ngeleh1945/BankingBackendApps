@@ -20,7 +20,7 @@ public class TransactionValidationUtil {
    */
   public void validateAmount(@NonNull BigDecimal amount) {
     if (amount.compareTo(MINIMUM_BALANCE) <= 0) {
-      throw new IllegalArgumentException("Transaction amount must be greater than zero");
+      throw new IllegalArgumentException(TransactionMessage.MINIMUM_TRANSACTION_AMOUNT.getDesc());
     }
   }
 

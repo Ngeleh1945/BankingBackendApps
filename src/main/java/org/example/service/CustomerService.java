@@ -27,6 +27,12 @@ public interface CustomerService {
    */
   List<CustomerResponse> findAllCustomers();
 
+  /**
+   * Retrieves a customer record matching the given NIK.
+   *
+   * @param nik the national identity number (NIK) of the customer to find
+   * @return the matching {@link Customer} entity
+   */
   Customer findCustomerById(String nik);
 
   /**
