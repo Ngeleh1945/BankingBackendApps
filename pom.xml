@@ -27,6 +27,7 @@
         <hibernate.version>7.4.17.Final</hibernate.version>
         <objenesis.version>3.6</objenesis.version>
         <commons-codec.version>1.23.0</commons-codec.version>
+        <netty.version>4.2.22.Final</netty.version>
 
         <!-- JWT -->
         <nimbus-jose-jwt.version>10.11</nimbus-jose-jwt.version>
