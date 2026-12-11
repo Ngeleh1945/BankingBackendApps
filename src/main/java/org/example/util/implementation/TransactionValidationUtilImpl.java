@@ -1,25 +1,28 @@
-package org.example.util;
+
+package org.example.util.implementation;
 
 import java.math.BigDecimal;
 import org.example.dto.request.CashWithdrawalAtmRequest;
 import org.example.dto.request.CashWithdrawalTellerRequest;
 import org.example.entity.BankAccount;
+import org.example.enums.CashWithdrawalMethod;
 import org.example.enums.TransactionMessage;
+import org.example.util.TransactionValidationUtil;
 import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Component;
 
 /**
- * Utility for validating bank transaction amounts and balances.
+ * Implements validation operations for bank transactions,
+ * including transaction amounts, account balances,
+ * and cash withdrawal requests.
  */
 @Component
-public class TransactionValidationUtil {
-  private static final BigDecimal MINIMUM_BALANCE = new BigDecimal("100000");
+public class TransactionValidationUtilImpl implements TransactionValidationUtil {
 
-  /**
-   * Validates that the transaction amount is greater than zero.
-   *
-   * @param amount transaction amount
-   */
+  private static final BigDecimal MINIMUM_BALANCE =
+      new BigDecimal("100000");
+
+  @Override
   public void validateAmount(@NonNull BigDecimal amount) {
     if (amount.compareTo(BigDecimal.ZERO) <= 0) {
       throw new IllegalArgumentException(
@@ -28,12 +31,7 @@ public class TransactionValidationUtil {
     }
   }
 
-  /**
-   * Validates whether the account balance remains above the minimum balance.
-   *
-   * @param account bank account
-   * @param amount transaction amount
-   */
+  @Override
   public void validateMinimumBalance(
       @NonNull BankAccount account,
       @NonNull BigDecimal amount
@@ -47,6 +45,7 @@ public class TransactionValidationUtil {
     }
   }
 
+  @Override
   public void validateWithdrawalRequest(
       CashWithdrawalMethod method,
       CashWithdrawalAtmRequest atmRequest,
@@ -59,20 +58,24 @@ public class TransactionValidationUtil {
     }
 
     switch (method) {
-      case ATM -> {
-        if (atmRequest == null || tellerRequest != null) {
+      case CashWithdrawalMethod selectedMethod
+          when selectedMethod == CashWithdrawalMethod.ATM
+          && (atmRequest == null || tellerRequest != null) ->
+
           throw new IllegalArgumentException(
               "ATM withdrawal requires ATM details only."
           );
-        }
-      }
 
-      case TELLER -> {
-        if (tellerRequest == null || atmRequest != null) {
+      case CashWithdrawalMethod selectedMethod
+          when selectedMethod == CashWithdrawalMethod.TELLER
+          && (tellerRequest == null || atmRequest != null) ->
+
           throw new IllegalArgumentException(
               "Teller withdrawal requires Teller details only."
           );
-        }
+
+      default -> {
+        // Request is valid.
       }
     }
   }
