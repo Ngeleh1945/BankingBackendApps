@@ -18,11 +18,11 @@ public interface CountryCodePhoneRepository extends JpaRepository<CountryCodePho
    *
    * @return a {@link List} of {@link CountryCodePhoneResponse} containing ISO codes and phone codes
    */
-   @Query(
-       """
-           SELECT NEW org.example.dto.response.CountryCodePhoneResponse(ccp.isoCode, ccp.country, ccp.countryTelephoneCodes)
-           FROM CountryCodePhone ccp
-           ORDER BY ccp.country
-       """)
+  @Query(
+      """
+          SELECT NEW org.example.dto.response.CountryCodePhoneResponse(ccp.isoCode, ccp.country, ccp.countryTelephoneCodes)
+          FROM CountryCodePhone ccp
+          ORDER BY ccp.country
+      """)
   List<CountryCodePhoneResponse> findCountryCodes();
 }
