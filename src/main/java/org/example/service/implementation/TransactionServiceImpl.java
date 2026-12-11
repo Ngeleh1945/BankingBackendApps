@@ -1,3 +1,4 @@
+
 package org.example.service.implementation;
 
 import jakarta.transaction.Transactional;
@@ -6,18 +7,23 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.example.constant.BankConstant;
 import org.example.dto.common.TransactionHistoryCommand;
+import org.example.dto.request.CashWithdrawalAtmRequest;
+import org.example.dto.request.CashWithdrawalTellerRequest;
 import org.example.dto.response.TransactionResponse;
 import org.example.entity.BankAccount;
 import org.example.entity.TransactionHistory;
 import org.example.enums.AnotherTransfer;
+import org.example.enums.CashWithdrawalMethod;
 import org.example.enums.TransactionMessage;
 import org.example.enums.TransactionStatus;
 import org.example.enums.TransactionType;
 import org.example.repository.BankAccountRepository;
+import org.example.service.CashWithdrawalAtmService;
+import org.example.service.CashWithdrawalTellerService;
 import org.example.service.TransactionHistoryService;
 import org.example.service.TransactionService;
 import org.example.util.TransactionValidationUtil;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
@@ -30,6 +36,8 @@ import org.springframework.stereotype.Service;
 public class TransactionServiceImpl implements TransactionService {
 
   private final BankAccountRepository bankAccountRepository;
+  private final CashWithdrawalAtmService cashWithdrawalAtmService;
+  private final CashWithdrawalTellerService cashWithdrawalTellerService;
   private final TransactionHistoryService transactionHistoryService;
   private final TransactionValidationUtil transactionValidationUtil;
 
@@ -65,8 +73,8 @@ public class TransactionServiceImpl implements TransactionService {
         new TransactionHistoryCommand(
             transactionHistoryService.generateTransactionId(),
             senderAccountNumber,
-            receiverAccountNumber,
             MY_BANK_NAME,
+            receiverAccountNumber,
             MY_BANK_NAME,
             amount,
             TransactionType.TRANSFER_SESAMA.getDesc(),
@@ -83,7 +91,20 @@ public class TransactionServiceImpl implements TransactionService {
 
   @Override
   @Transactional
-  public void cashWithdrawal(String accountNumber, BigDecimal amount) {
+  public TransactionResponse cashWithdrawal(
+      String accountNumber,
+      BigDecimal amount,
+      CashWithdrawalMethod method,
+      CashWithdrawalAtmRequest atmRequest,
+      CashWithdrawalTellerRequest tellerRequest,
+      Authentication authentication
+  ) {
+    transactionValidationUtil.validateWithdrawalRequest(
+        method,
+        atmRequest,
+        tellerRequest
+    );
+
     BankAccount account = getAccountNumber(
         accountNumber,
         TransactionMessage.CASHWITHDRAWAL_FAILED_NOTFOUND.getDesc()
@@ -91,12 +112,12 @@ public class TransactionServiceImpl implements TransactionService {
 
     deductBalance(account, amount);
 
-    transactionHistoryService.createHistory(
+    TransactionHistory history = transactionHistoryService.createHistory(
         new TransactionHistoryCommand(
-            transactionHistoryService.generateTransactionId(),
+            null,
             accountNumber,
-            AnotherTransfer.SENDERORRECEIVER.getDesc(),
             MY_BANK_NAME,
+            AnotherTransfer.SENDERORRECEIVER.getDesc(),
             AnotherTransfer.SENDERORRECEIVERDESC.getDesc(),
             amount,
             TransactionType.CASH_WITHDRAWAL.getDesc(),
@@ -104,7 +125,69 @@ public class TransactionServiceImpl implements TransactionService {
         )
     );
 
-    log.info("Cash withdrawal succeeded for account: {}", accountNumber);
+    String transactionId = history.getTransactionId();
+
+    switch (method) {
+      case ATM -> {
+        CashWithdrawalAtmRequest request =
+            CashWithdrawalAtmRequest.builder()
+                .transactionId(transactionId)
+                .atmId(atmRequest.getAtmId())
+                .terminalId(atmRequest.getTerminalId())
+                .referenceNumber(atmRequest.getReferenceNumber())
+                .dispenseStatus("SUCCESS")
+                .build();
+
+        cashWithdrawalAtmService.createAtmWithdrawal(request);
+
+        log.info(
+            "ATM cash withdrawal succeeded. Transaction ID: {}",
+            transactionId
+        );
+      }
+
+      case TELLER -> {
+        CashWithdrawalTellerRequest request =
+            CashWithdrawalTellerRequest.builder()
+                .transactionId(transactionId)
+                .withdrawerIdentityNumber(
+                    tellerRequest.getWithdrawerIdentityNumber()
+                )
+                .withdrawerName(tellerRequest.getWithdrawerName())
+                .withdrawalSlipNumber(
+                    tellerRequest.getWithdrawalSlipNumber()
+                )
+                .branchName(tellerRequest.getBranchName())
+                .tellerId(tellerRequest.getTellerId())
+                .build();
+
+        cashWithdrawalTellerService.createTellerWithdrawal(
+            request,
+            authentication
+        );
+
+        log.info(
+            "Teller cash withdrawal succeeded. Transaction ID: {}",
+            transactionId
+        );
+      }
+
+      default -> throw new IllegalArgumentException(
+          "Unsupported cash withdrawal method: " + method
+      );
+    }
+
+    return TransactionResponse.builder()
+        .transactionId(history.getTransactionId())
+        .senderAccountNumber(history.getSenderAccountNumber())
+        .senderBank(history.getSenderBank())
+        .receiverAccountNumber(history.getReceiverAccountNumber())
+        .receiverBank(history.getReceiverBank())
+        .amount(history.getAmount())
+        .transactionType(history.getTransactionType())
+        .status(history.getStatus())
+        .createdAt(history.getCreatedAt())
+        .build();
   }
 
   @Override
@@ -197,7 +280,7 @@ public class TransactionServiceImpl implements TransactionService {
     );
   }
 
-  private @NotNull BankAccount getAccountNumber(
+  private @NonNull BankAccount getAccountNumber(
       String accountNumber,
       String message
   ) {
@@ -213,7 +296,10 @@ public class TransactionServiceImpl implements TransactionService {
     bankAccountRepository.save(account);
   }
 
-  private void creditBalance(BankAccount account, BigDecimal amount) {
+  private void creditBalance(
+      @NonNull BankAccount account,
+      BigDecimal amount
+  ) {
     transactionValidationUtil.validateAmount(amount);
 
     account.setBalance(account.getBalance().add(amount));

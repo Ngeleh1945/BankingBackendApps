@@ -20,7 +20,7 @@ import org.example.repository.CashWithdrawalAtmRepository;
 import org.example.repository.CashWithdrawalTellerRepository;
 import org.example.repository.TransactionHistoryRepository;
 import org.example.service.CashWithdrawalTellerService;
-import org.example.util.AuthenticationUtil;
+import org.example.util.implementation.AuthenticationUtilImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -58,7 +58,7 @@ class CashWithdrawalTellerServiceIntegrationTest extends AbstractServiceIntegrat
   private TransactionHistoryRepository transactionHistoryRepository;
 
   @MockitoBean
-  private AuthenticationUtil authenticationUtil;
+  private AuthenticationUtilImpl authenticationUtil;
 
   @BeforeEach
   void setUp() {

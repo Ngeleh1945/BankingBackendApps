@@ -1,7 +1,10 @@
 package org.example.service;
 
 import java.math.BigDecimal;
+import org.example.dto.request.CashWithdrawalAtmRequest;
+import org.example.dto.request.CashWithdrawalTellerRequest;
 import org.example.dto.response.TransactionResponse;
+import org.example.enums.CashWithdrawalMethod;
 import org.springframework.security.core.Authentication;
 
 /**
@@ -23,7 +26,14 @@ public interface TransactionService {
    * @param accountNumber the account number
    * @param amount the amount to withdraw
    */
-  void cashWithdrawal(String accountNumber, BigDecimal amount);
+  TransactionResponse cashWithdrawal(
+      String accountNumber,
+      BigDecimal amount,
+      CashWithdrawalMethod method,
+      CashWithdrawalAtmRequest atmRequest,
+      CashWithdrawalTellerRequest tellerRequest,
+      Authentication authentication
+  );
 
   /**
    * Performs a cash deposit into a bank account.

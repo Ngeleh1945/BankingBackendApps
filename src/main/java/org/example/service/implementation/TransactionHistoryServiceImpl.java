@@ -12,7 +12,7 @@ import org.example.entity.TransactionHistory;
 import org.example.repository.CashDepositRepository;
 import org.example.repository.TransactionHistoryRepository;
 import org.example.service.TransactionHistoryService;
-import org.example.util.AuthenticationUtil;
+import org.example.util.implementation.AuthenticationUtilImpl;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
@@ -26,7 +26,7 @@ public class TransactionHistoryServiceImpl
 
   private final TransactionHistoryRepository transactionHistoryRepository;
   private final CashDepositRepository cashDepositRepository;
-  private final AuthenticationUtil authenticationUtil;
+  private final AuthenticationUtilImpl authenticationUtil;
 
   /**
    * {@inheritDoc}

@@ -1,12 +1,10 @@
 package org.example.service;
 
+import java.util.Optional;
 import org.example.dto.request.CashWithdrawalTellerRequest;
 import org.example.dto.response.CashWithdrawalTellerResponse;
-import org.example.entity.CashWithdrawalTeller;
 import org.example.entity.TransactionHistory;
 import org.springframework.security.core.Authentication;
-
-import java.util.Optional;
 
 /**
  * Service interface for managing Teller cash withdrawal metadata.
@@ -19,13 +17,14 @@ public interface CashWithdrawalTellerService {
    * Creates and persists Teller cash withdrawal metadata for an existing transaction.
    * Derives teller identity from the authenticated context.
    *
-   * @param request the request containing teller withdrawal details including transaction ID,
-   *                withdrawer identity, name, slip number, and branch
+   * @param request        the request containing teller withdrawal details including transaction
+   *                      ID,
+   *                       withdrawer identity, name, slip number, and branch
    * @param authentication the authentication of the currently logged-in teller
    * @return the created Teller cash withdrawal metadata response
    * @throws IllegalArgumentException if the transaction does not exist, is not a cash withdrawal,
    *                                  or teller metadata already exists for the transaction
-   * @throws IllegalStateException if the user is not authenticated
+   * @throws IllegalStateException    if the user is not authenticated
    */
   CashWithdrawalTellerResponse createTellerWithdrawal(
       CashWithdrawalTellerRequest request, Authentication authentication);

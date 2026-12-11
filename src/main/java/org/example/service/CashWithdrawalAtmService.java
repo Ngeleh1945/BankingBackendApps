@@ -1,11 +1,9 @@
 package org.example.service;
 
+import java.util.Optional;
 import org.example.dto.request.CashWithdrawalAtmRequest;
 import org.example.dto.response.CashWithdrawalAtmResponse;
-import org.example.entity.CashWithdrawalAtm;
 import org.example.entity.TransactionHistory;
-
-import java.util.Optional;
 
 /**
  * Service interface for managing ATM cash withdrawal metadata.
@@ -44,7 +42,7 @@ public interface CashWithdrawalAtmService {
   /**
    * Updates the dispense status of an ATM cash withdrawal.
    *
-   * @param withdrawalId the unique withdrawal identifier
+   * @param withdrawalId   the unique withdrawal identifier
    * @param dispenseStatus the new dispense status
    * @return the updated ATM withdrawal response
    * @throws IllegalArgumentException if the withdrawal record does not exist
