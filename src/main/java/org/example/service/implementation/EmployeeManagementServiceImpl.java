@@ -155,7 +155,7 @@ public class EmployeeManagementServiceImpl implements EmployeeManagementService 
   @Override
   @Transactional
   public void deleteEmployees(String employeeId, Authentication authentication) {
-    Employee employee = repository
+    final Employee employee = repository
         .findById(employeeId)
         .orElseThrow(() -> new EntityNotFoundException(
             messageNotFound(employeeId)
@@ -163,16 +163,14 @@ public class EmployeeManagementServiceImpl implements EmployeeManagementService 
 
     EmployeeAccount account = employeeAccountRepository
         .findById(employeeId)
-        .orElseThrow(() -> {
-          return new IllegalArgumentException(
-              "Employee with the specified employee id not found"
-          );
-        });
-
+        .orElseThrow(() -> new IllegalArgumentException(
+            "Employee with the specified employee id not found"
+        ));
 
     authorizationValidatorService.validateRolePermission(authentication, "delete");
     authorizationValidatorService.validateAccountNotInUse(account, "delete", "employee");
 
+    employeeAccountRepository.delete(account);
     repository.delete(employee);
   }
 
