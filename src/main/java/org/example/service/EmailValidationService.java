@@ -1,6 +1,5 @@
 package org.example.service;
 
-
 /**
  * Service interface for validating email addresses and assessing potential risk flags.
  */
