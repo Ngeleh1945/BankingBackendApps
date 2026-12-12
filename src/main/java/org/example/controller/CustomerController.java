@@ -47,16 +47,9 @@ public class CustomerController {
   ) {
     CustomerResponse response = customerService.registerCustomer(request, authentication);
 
-    ApiResponse<CustomerResponse> apiResponse = ApiResponse
-        .<CustomerResponse>builder()
-        .success(true)
-        .message(CustomerMessage.SUCCESSFULLY.getDesc())
-        .data(response)
-        .build();
-
     return ResponseEntity
         .status(HttpStatus.CREATED)
-        .body(apiResponse);
+        .body(ApiResponse.success(response, CustomerMessage.SUCCESSFULLY.getDesc()));
   }
 
   /**
@@ -68,14 +61,7 @@ public class CustomerController {
   public ResponseEntity<ApiResponse<List<CustomerResponse>>> showAllCustomer() {
     List<CustomerResponse> response = customerService.findAllCustomers();
 
-    ApiResponse<List<CustomerResponse>> apiResponse = ApiResponse
-        .<List<CustomerResponse>>builder()
-        .success(true)
-        .message(CustomerMessage.RETRIEVE_SUCCESS.getDesc())
-        .data(response)
-        .build();
-
-    return ResponseEntity.ok(apiResponse);
+    return ResponseEntity.ok(ApiResponse.success(response, CustomerMessage.RETRIEVE_SUCCESS.getDesc()));
   }
 
   /**
@@ -88,14 +74,7 @@ public class CustomerController {
   public ResponseEntity<ApiResponse<Customer>> findCustomerByNik(@PathVariable String nik) {
     Customer response = customerService.findCustomerById(nik);
 
-    ApiResponse<Customer> apiResponse = ApiResponse
-        .<Customer>builder()
-        .success(true)
-        .message(CustomerMessage.RETRIEVE_SUCCESS.getDesc())
-        .data(response)
-        .build();
-
-    return ResponseEntity.ok(apiResponse);
+    return ResponseEntity.ok(ApiResponse.success(response, CustomerMessage.RETRIEVE_SUCCESS.getDesc()));
   }
 
   /**
@@ -115,14 +94,7 @@ public class CustomerController {
   ) {
     CustomerResponse response = customerService.updateCustomer(nik, request, authentication);
 
-    ApiResponse<CustomerResponse> apiResponse = ApiResponse
-        .<CustomerResponse>builder()
-        .success(true)
-        .message(CustomerMessage.UPDATE_SUCCESSFULLY.getDesc())
-        .data(response)
-        .build();
-
-    return ResponseEntity.ok(apiResponse);
+    return ResponseEntity.ok(ApiResponse.success(response, CustomerMessage.UPDATE_SUCCESSFULLY.getDesc()));
   }
 
   /**

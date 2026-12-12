@@ -52,15 +52,9 @@ public class EmployeeController {
     AddEmployeeResponse response =
         employeeManagementService.addEmployees(request);
 
-    ApiResponse<AddEmployeeResponse> apiResponse = ApiResponse.<AddEmployeeResponse>builder()
-        .success(true)
-        .message("Add employee successfully")
-        .data(response)
-        .build();
-
     return ResponseEntity
         .status(HttpStatus.CREATED)
-        .body(apiResponse);
+        .body(ApiResponse.created(response, "Add employee successfully"));
   }
 
   /**
@@ -75,14 +69,7 @@ public class EmployeeController {
     List<ShowEmployeeResponse> employees =
         employeeManagementService.getAllEmployees();
 
-    ApiResponse<List<ShowEmployeeResponse>> apiResponse =
-        ApiResponse.<List<ShowEmployeeResponse>>builder()
-            .success(true)
-            .message("Employees retrieved successfully")
-            .data(employees)
-            .build();
-
-    return ResponseEntity.ok(apiResponse);
+    return ResponseEntity.ok(ApiResponse.success(employees, "Employees retrieved successfully"));
   }
 
   /**
@@ -102,12 +89,7 @@ public class EmployeeController {
         employeeManagementService.getEmployeeById(employeeId);
 
     return ResponseEntity.ok(
-        ApiResponse
-            .<GetEmployeeByIdResponse>builder()
-            .success(true)
-            .message("Employee successfully retrieved")
-            .data(response)
-            .build()
+        ApiResponse.success(response, "Employee successfully retrieved")
     );
   }
 
@@ -132,14 +114,9 @@ public class EmployeeController {
             currentUsername
         );
 
-    ApiResponse<ShowEmployeeResponse> response =
-        ApiResponse.<ShowEmployeeResponse>builder()
-            .success(true)
-            .message("Profile retrieved successfully")
-            .data(profile)
-            .build();
-
-    return ResponseEntity.ok(response);
+    return ResponseEntity.ok(
+        ApiResponse.success(profile, "Profile retrieved successfully")
+    );
   }
 
   /**
@@ -156,12 +133,7 @@ public class EmployeeController {
     employeeManagementService.deleteEmployees(employeeId, authentication);
 
     return ResponseEntity.ok(
-        ApiResponse
-            .<Void>builder()
-            .success(true)
-            .message("Employee successfully deleted")
-            .data(null)
-            .build()
+        ApiResponse.success(null, "Employee successfully deleted")
     );
   }
 
@@ -186,12 +158,7 @@ public class EmployeeController {
         authentication
     );
     return ResponseEntity.ok(
-        ApiResponse
-            .<AddEmployeeResponse>builder()
-            .success(true)
-            .message("Employee successfully updated")
-            .data(response)
-            .build()
+        ApiResponse.success(response, "Employee successfully updated")
     );
   }
 }

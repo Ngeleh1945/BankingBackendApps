@@ -38,11 +38,4 @@ public interface TransactionHistoryService {
       Authentication authentication,
       String description
   );
-
-  /**
-   * Generates a unique transaction identifier.
-   *
-   * @return generated transaction identifier
-   */
-  String generateTransactionId();
 }

@@ -44,16 +44,9 @@ public class CountryCodePhoneController {
     CountryCodePhoneResponse response = service
         .addCountryCodePhone(request, authentication);
 
-    ApiResponse<CountryCodePhoneResponse> apiResponse = ApiResponse
-        .<CountryCodePhoneResponse>builder()
-        .success(true)
-        .message(CodePhoneMessage.ADD_SUCCESS.getDesc())
-        .data(response)
-        .build();
-
     return ResponseEntity
         .status(HttpStatus.CREATED)
-        .body(apiResponse);
+        .body(ApiResponse.created(response, CodePhoneMessage.ADD_SUCCESS.getDesc()));
   }
 
   /**
@@ -66,14 +59,10 @@ public class CountryCodePhoneController {
   public ResponseEntity<ApiResponse<List<CountryCodePhoneResponse>>> findCountryCodes() {
     List<CountryCodePhoneResponse> response = service.findCountryCodes();
 
-    ApiResponse<List<CountryCodePhoneResponse>> apiResponse = ApiResponse
-        .<List<CountryCodePhoneResponse>>builder()
-        .success(true)
-        .message(CodePhoneMessage.RETRIEVE_SUCCESS.getDesc())
-        .data(response)
-        .build();
-
-    return ResponseEntity.ok(apiResponse);
+    return ResponseEntity.ok(
+        ApiResponse.success(
+            response, CodePhoneMessage.RETRIEVE_SUCCESS.getDesc()
+        ));
   }
 
   /**
@@ -91,14 +80,10 @@ public class CountryCodePhoneController {
       @RequestBody CountryCodePhoneRequest request) {
     CountryCodePhoneResponse response = service.updateCodePhone(isoCode, request, authentication);
 
-    ApiResponse<CountryCodePhoneResponse> apiResponse = ApiResponse
-        .<CountryCodePhoneResponse>builder()
-        .success(true)
-        .message(CodePhoneMessage.UPDATE_SUCCESSFULL.getDesc())
-        .data(response)
-        .build();
-
-    return ResponseEntity.ok(apiResponse);
+    return ResponseEntity.ok(
+        ApiResponse.success(
+            response, CodePhoneMessage.UPDATE_SUCCESSFULL.getDesc()
+    ));
   }
 
   /**

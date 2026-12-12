@@ -66,16 +66,9 @@ public class AuthEmployeeController {
     RegisterResponse response = authEmployeeService
         .registerEmployeesAccount(request, authentication);
 
-    ApiResponse<RegisterResponse> apiResponse = ApiResponse
-        .<RegisterResponse>builder()
-        .success(true)
-        .message(AccountMessage.REGISTER_SUCCESS.format(request.getEmployeeId()))
-        .data(response)
-        .build();
-
     return ResponseEntity
         .status(HttpStatus.CREATED)
-        .body(apiResponse);
+        .body(ApiResponse.created(response, AccountMessage.REGISTER_SUCCESS.format(request.getEmployeeId())));
   }
 
   /**
@@ -126,14 +119,7 @@ public class AuthEmployeeController {
     List<ShowAccountEmployeeResponse> employeeAccounts =
         authEmployeeService.showAccounts();
 
-    ApiResponse<List<ShowAccountEmployeeResponse>> apiResponse = ApiResponse
-        .<List<ShowAccountEmployeeResponse>>builder()
-        .success(true)
-        .message("Employee accounts successfully retrieved")
-        .data(employeeAccounts)
-        .build();
-
-    return ResponseEntity.ok(apiResponse);
+    return ResponseEntity.ok(ApiResponse.success(employeeAccounts, "Employee accounts successfully retrieved"));
   }
 
   /**
@@ -149,14 +135,7 @@ public class AuthEmployeeController {
   ) {
     EmployeeAccount response = authEmployeeService.getAccountById(employeeId);
 
-    ApiResponse<EmployeeAccount> apiResponse = ApiResponse
-        .<EmployeeAccount>builder()
-        .success(true)
-        .message("Account successfully retrieved")
-        .data(response)
-        .build();
-
-    return ResponseEntity.ok(apiResponse);
+    return ResponseEntity.ok(ApiResponse.success(response, "Account successfully retrieved"));
   }
 
   /**
@@ -177,14 +156,7 @@ public class AuthEmployeeController {
   ) {
     EmployeeAccount response = authEmployeeService.updateRole(employeeId, request, authentication);
 
-    ApiResponse<EmployeeAccount> apiResponse = ApiResponse
-        .<EmployeeAccount>builder()
-        .success(true)
-        .message(AccountMessage.UPDATE_ROLE_SUCCESS.getDesc())
-        .data(response)
-        .build();
-
-    return ResponseEntity.ok(apiResponse);
+    return ResponseEntity.ok(ApiResponse.success(response, AccountMessage.UPDATE_ROLE_SUCCESS.getDesc()));
   }
 
   /**

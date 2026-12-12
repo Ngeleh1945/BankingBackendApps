@@ -69,6 +69,16 @@ The main goal of this project is to build a structured banking backend system wh
 - **Region Hierarchy** - Country → State → City → District → Sub-district; hierarchical query endpoints
 - **Role Account CRUD** - Role management with auto-generated IDs (R{nn})
 
+### Idempotency Feature (Infrastructure Ready)
+- **IdempotencyRecord Entity** - Stores request identification (ownerIdentifier, operationType, idempotencyKey), requestHash, status (IN_PROGRESS/COMPLETED), responseBody (JSON), timestamps; unique constraint on (ownerIdentifier, operationType, idempotencyKey)
+- **IdempotencyStatus Enum** - IN_PROGRESS, COMPLETED
+- **IdempotencyRepository** - findByScope, existsByScope, findByScopeWithLock (pessimistic write lock via @Lock(PESSIMISTIC_WRITE))
+- **IdempotencyService** - createRequest (IN_PROGRESS), findExistingRequest, completeRequest (COMPLETED + responseBody)
+- **RequestHashUtil** - Deterministic SHA-256 hashing of request payloads for conflict detection
+- **Integration Tests** - 20 tests covering repository and service layers (see Testing section)
+
+> **Note:** Idempotency infrastructure is implemented but not yet integrated with TransactionService (cash deposit, withdrawal, transfer endpoints).
+
 ### Security Infrastructure
 - JWT authentication filter (cookie-based token extraction)
 - BCrypt password encoding
@@ -93,14 +103,14 @@ org.example
 │   ├── common       # ApiResponse, TransactionHistoryCommand
 │   ├── request      # 10 request DTOs
 │   └── response     # 16 response DTOs
-├── entity           # 13 JPA entities
-├── enums            # 13 enums (messages, types, statuses, methods)
+├── entity           # 14 JPA entities (includes IdempotencyRecord)
+├── enums            # 14 enums (includes IdempotencyStatus)
 ├── exception        # GlobalExceptionHandler
-├── repository       # 13 Spring Data JPA repositories
-├── service          # 13 service interfaces
-├── service.implementation  # 13 service implementations
-├── util             # TransactionValidationUtil, AuthenticationUtil
-└── util.implementation   # Implementations
+├── repository       # 14 Spring Data JPA repositories (includes IdempotencyRepository)
+├── service          # 14 service interfaces (includes IdempotencyService)
+├── service.implementation  # 14 service implementations (includes IdempotencyServiceImpl)
+├── util             # TransactionValidationUtil, AuthenticationUtil, RequestHashUtil
+└── util.implementation   # Implementations (includes RequestHashUtilImpl)
 ```
 
 ### Key Design Patterns
@@ -122,6 +132,7 @@ Customer (1) ───── (1) CustomerCredential
 TransactionHistory (1) ── (0..1) CashDeposit
 TransactionHistory (1) ── (0..1) CashWithdrawalAtm
 TransactionHistory (1) ── (0..1) CashWithdrawalTeller
+IdempotencyRecord (standalone, unique on owner+operation+key)
 Region (self-contained hierarchy)
 BankCode, CountryCodePhone (reference data)
 ```
@@ -140,6 +151,7 @@ BankCode, CountryCodePhone (reference data)
 | CashDeposit | `cash_deposit` | `deposit_id` |
 | CashWithdrawalAtm | `cash_withdrawal_atm` | `withdrawal_id` |
 | CashWithdrawalTeller | `cash_withdrawal_teller` | `withdrawal_id` |
+| IdempotencyRecord | `idempotency_records` | `idempotency_id` |
 | CountryCodePhone | `country_codes_phone` | `iso_code` |
 | Region | `region` | `region_code` |
 
@@ -443,7 +455,39 @@ java -jar target/BankingApp-0.0.1-SNAPSHOT.jar
   - `EmployeeManagementServiceIntegrationTest`
   - `CashWithdrawalAtmServiceIntegrationTest`
   - `CashWithdrawalTellerServiceIntegrationTest`
+  - `IdempotencyRepositoryIntegrationTest` (11 tests) - Repository layer with `@DataJpaTest`
+  - `IdempotencyServiceIntegrationTest` (9 tests) - Service layer with `@SpringBootTest`
   - Repository tests (12 classes)
+
+### Idempotency Integration Tests
+
+#### `IdempotencyRepositoryIntegrationTest` (11 tests)
+| Test | Verifies |
+|------|----------|
+| `saveAndFindByScope` | Save and retrieve idempotency record by ownerIdentifier, operationType, idempotencyKey |
+| `existsByScopeReturnsTrue` | `existsByOwnerIdentifierAndOperationTypeAndIdempotencyKey` returns true for existing record |
+| `existsByScopeReturnsFalse` | `existsByOwnerIdentifierAndOperationTypeAndIdempotencyKey` returns false for non-existing record |
+| `differentOwnersSameKeyAndOperation` | Different owners can use same idempotency key for same operation |
+| `sameOwnerDifferentOperations` | Same owner can use same idempotency key for different operations |
+| `duplicateScopeThrowsException` | Duplicate (owner, operation, key) violates unique constraint |
+| `statusAndRequestHashPersisted` | Status (IN_PROGRESS/COMPLETED) and requestHash persisted correctly |
+| `responseBodyPersistedAndRetrieved` | ResponseBody (JSON column) persisted and retrieved correctly |
+| `findByScopeWithLockRetrievesLockedRecord` | `findByScopeWithLock` retrieves record with pessimistic write lock |
+| `findByScopeWithLockReturnsEmptyForNonExisting` | `findByScopeWithLock` returns empty for non-existing record |
+| `findByScopeWithLockWorksInTransaction` | `findByScopeWithLock` works within active transaction (lock + update) |
+
+#### `IdempotencyServiceIntegrationTest` (9 tests)
+| Test | Verifies |
+|------|----------|
+| `createRequestPersistsRecordWithInProgressStatus` | Create request persists record with IN_PROGRESS status and correct identifiers/hash |
+| `findExistingRequestReturnsMatchingRecord` | Find existing request returns matching record |
+| `findNonExistingRequestReturnsEmpty` | Find non-existing request returns empty Optional |
+| `completeRequestChangesStatusAndStoresResponseBody` | Complete request changes status to COMPLETED and stores responseBody |
+| `completeRequestPreservesOriginalData` | Completing request preserves original idempotencyKey, ownerIdentifier, operationType, requestHash |
+| `separateRequestsDifferentScopesDoNotInterfere` | Separate requests with different scopes (owner/operation) don't interfere |
+| `transactionRollbackDoesNotPersistRecord` | Record not persisted after transaction rollback |
+| `serviceOperationsParticipateInExistingTransaction` | Service operations participate in existing transaction (Propagation.REQUIRED) |
+| `duplicateScopeInSameTransactionThrowsException` | Duplicate scope in same transaction throws DataIntegrityViolationException |
 
 ### Running Tests
 ```bash
@@ -462,16 +506,18 @@ mvn test
 
 1. **Single-Bank Only** - All transactions assume same bank (`MY_BANK_NAME` constant); no inter-bank transfer support
 2. **Customer Authentication Incomplete** - `CustomerCredential` entity and repository exist, but no login/registration endpoints for customers
-3. **No Idempotency** - Transaction endpoints lack idempotency key support
-4. **No Transaction History Query API** - No endpoint to retrieve transaction history for accounts/customers
-5. **Schema Mismatch** - Test `schema.sql` table names don't match entity `@Table` annotations
-6. **Hardcoded JWT Secret Default** - `application.properties` contains a default secret; must be overridden in production
-7. **Cookie Secure Defaults to False** - `app.security.cookie.secure=false`; must be set to `true` in production
-8. **Race Condition in ID Generation** - `EmployeeManagementService` and `RoleAccountService` use `findAll()` for ID generation (not thread-safe)
-9. **No Optimistic Locking on BankAccount** - Concurrent balance updates may cause lost updates
-10. **No Rate Limiting** - Login and API endpoints lack brute-force protection
-11. **No Audit Logging** - Sensitive operations not audited
-12. **Entity Exposure in 3 Controllers** - `AuthEmployeeController`, `CustomerController`, `RoleAccountController` return entities directly instead of DTOs
+3. **Idempotency Not Integrated** - Idempotency infrastructure (entity, repository, service, hashing) is implemented but not wired into TransactionService (cash deposit, withdrawal, transfer endpoints)
+4. **Idempotency Race Condition** - `createRequest` lacks pessimistic lock on first-time insert; concurrent first requests can both pass existence check and violate unique constraint
+5. **No Transaction History Query API** - No endpoint to retrieve transaction history for accounts/customers
+6. **Schema Mismatch** - Test `schema.sql` table names don't match entity `@Table` annotations (including missing `idempotency_records`)
+7. **Hardcoded JWT Secret Default** - `application.properties` contains a default secret; must be overridden in production
+8. **Cookie Secure Defaults to False** - `app.security.cookie.secure=false`; must be set to `true` in production
+9. **Race Condition in ID Generation** - `EmployeeManagementService` and `RoleAccountService` use `findAll()` for ID generation (not thread-safe)
+10. **No Optimistic Locking on BankAccount** - Concurrent balance updates may cause lost updates
+11. **No Rate Limiting** - Login and API endpoints lack brute-force protection
+12. **No Audit Logging** - Sensitive operations not audited
+13. **Entity Exposure in 3 Controllers** - `AuthEmployeeController`, `CustomerController`, `RoleAccountController` return entities directly instead of DTOs
+14. **Integration Tests Require Docker** - Testcontainers MySQL 8.4 requires Docker daemon; tests fail with "Could not find a valid Docker environment" if Docker is not running
 
 ## Project Goals
 

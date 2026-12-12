@@ -3,11 +3,11 @@ package org.example.controller;
 import jakarta.validation.Valid;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import org.example.dto.common.ApiResponse;
 import org.example.dto.request.RoleRequest;
 import org.example.dto.response.RoleResponse;
-import org.example.dto.common.ApiResponse;
-import org.example.enums.RoleMessage;
 import org.example.entity.RoleAccount;
+import org.example.enums.RoleMessage;
 import org.example.service.RoleAccountService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -35,43 +35,29 @@ public class RoleAccountController {
    *
    * @param request the description of the role to be added
    * @return a {@link ResponseEntity} containing the standard {@link ApiResponse}
-   *      with the created {@link RoleAccount}
+   *                                  with the created {@link RoleAccount}
    */
   @PostMapping("/add")
   public ResponseEntity<ApiResponse<RoleAccount>> addRole(
       Authentication authentication, @RequestBody RoleRequest request) {
     RoleAccount response = service.addRole(request.getDescription(), authentication);
 
-    ApiResponse<RoleAccount> apiResponse = ApiResponse
-        .<RoleAccount>builder()
-        .success(true)
-        .message(RoleMessage.ADD_SUCCESSFULL.getDesc())
-        .data(response)
-        .build();
-
     return ResponseEntity
         .status(HttpStatus.CREATED)
-        .body(apiResponse);
+        .body(ApiResponse.created(response, RoleMessage.ADD_SUCCESSFULL.getDesc()));
   }
 
   /**
    * Retrieves all registered role accounts in the system.
    *
    * @return a {@link ResponseEntity} containing an {@link ApiResponse}
-   *      with the list of role accounts
+   *                                  with the list of role accounts
    */
   @GetMapping
   public ResponseEntity<ApiResponse<List<RoleAccount>>> showAllRole() {
     List<RoleAccount> response = service.getAllRole();
 
-    ApiResponse<List<RoleAccount>> apiResponse = ApiResponse
-        .<List<RoleAccount>>builder()
-        .success(true)
-        .message(RoleMessage.RETRIEVE_SUCCESS.getDesc())
-        .data(response)
-        .build();
-
-    return ResponseEntity.ok(apiResponse);
+    return ResponseEntity.ok(ApiResponse.success(response, RoleMessage.RETRIEVE_SUCCESS.getDesc()));
   }
 
   /**
@@ -90,13 +76,7 @@ public class RoleAccountController {
 
     RoleResponse role = service.updateRole(roleId, request, authentication);
 
-    ApiResponse<RoleResponse> apiResponse = ApiResponse.<RoleResponse>builder()
-        .success(true)
-        .message(RoleMessage.UPDATE_SUCCESSFULL.getDesc())
-        .data(role)
-        .build();
-
-    return ResponseEntity.ok(apiResponse);
+    return ResponseEntity.ok(ApiResponse.success(role, RoleMessage.UPDATE_SUCCESSFULL.getDesc()));
   }
 
   /**
@@ -111,6 +91,8 @@ public class RoleAccountController {
 
     service.deleteRole(roleId, authentication);
 
-    return ResponseEntity.noContent().build();
+    return ResponseEntity
+        .noContent()
+        .build();
   }
 }

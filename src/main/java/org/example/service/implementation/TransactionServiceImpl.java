@@ -26,6 +26,7 @@ import org.example.service.TransactionHistoryService;
 import org.example.service.TransactionService;
 import org.example.util.AuthenticationUtil;
 import org.example.util.RequestHashUtil;
+import org.example.util.TransactionIdentifierGenerator;
 import org.example.util.TransactionValidationUtil;
 import org.jspecify.annotations.NonNull;
 import org.springframework.security.core.Authentication;
@@ -46,6 +47,7 @@ public class TransactionServiceImpl implements TransactionService {
   private final IdempotencyService idempotencyService;
   private final RequestHashUtil requestHashUtil;
   private final TransactionHistoryService transactionHistoryService;
+  private final TransactionIdentifierGenerator transactionIdentifierGenerator;
   private final TransactionValidationUtil transactionValidationUtil;
 
   private static final String MY_BANK_NAME = BankConstant.bankName;
@@ -80,7 +82,7 @@ public class TransactionServiceImpl implements TransactionService {
 
     transactionHistoryService.createHistory(
         new TransactionHistoryCommand(
-            transactionHistoryService.generateTransactionId(),
+            transactionIdentifierGenerator.generateTransactionId(),
             senderAccountNumber,
             MY_BANK_NAME,
             receiverAccountNumber,
@@ -154,7 +156,7 @@ public class TransactionServiceImpl implements TransactionService {
 
     TransactionHistory history = transactionHistoryService.createHistory(
         new TransactionHistoryCommand(
-            null,
+            transactionIdentifierGenerator.generateTransactionId(),
             accountNumber,
             MY_BANK_NAME,
             AnotherTransfer.SENDERORRECEIVER.getDesc(),
@@ -257,7 +259,7 @@ public class TransactionServiceImpl implements TransactionService {
     TransactionHistory history =
         transactionHistoryService.createHistory(
             new TransactionHistoryCommand(
-                transactionHistoryService.generateTransactionId(),
+                transactionIdentifierGenerator.generateTransactionId(),
                 AnotherTransfer.SENDERORRECEIVER.getDesc(),
                 accountNumber,
                 MY_BANK_NAME,
@@ -308,7 +310,7 @@ public class TransactionServiceImpl implements TransactionService {
 
     transactionHistoryService.createHistory(
         new TransactionHistoryCommand(
-            transactionHistoryService.generateTransactionId(),
+            transactionIdentifierGenerator.generateTransactionId(),
             accountNumberSender,
             MY_BANK_NAME,
             accountNumberReceiver,
