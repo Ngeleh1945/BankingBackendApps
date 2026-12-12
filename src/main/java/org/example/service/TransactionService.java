@@ -27,6 +27,7 @@ public interface TransactionService {
    * @param amount the amount to withdraw
    */
   TransactionResponse cashWithdrawal(
+      String idempotencyKey,
       String accountNumber,
       BigDecimal amount,
       CashWithdrawalMethod method,
