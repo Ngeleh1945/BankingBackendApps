@@ -23,7 +23,7 @@ import org.hibernate.annotations.CreationTimestamp;
 @Table(name = "transaction_history")
 public class TransactionHistory {
   @Id
-  @Column(name = "transaction_id", length = 39, nullable = false)
+  @Column(name = "transaction_id", length = 50, nullable = false)
   private String transactionId;
   private String senderAccountNumber;
   private String senderBank;

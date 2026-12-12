@@ -91,10 +91,10 @@ public class TransactionHistoryServiceImpl
         .replace("-", "");
 
     String date = Instant.now()
-        .toString()
-        .replace("-", "");
+        .atZone(ZoneOffset.UTC)
+        .format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss"));
 
-    return ("TX - " + date + "-" + uuid.substring(0, 8))
+    return ("TX-" + date + "-" + uuid.substring(0, 8))
         .toUpperCase();
   }
 
