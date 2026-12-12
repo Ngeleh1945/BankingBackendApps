@@ -49,6 +49,29 @@ public class GlobalExceptionHandler {
   }
 
   /**
+   * Handles idempotency conflict exceptions and returns a conflict status response.
+   *
+   * @param e the idempotency conflict exception thrown
+   * @return a ResponseEntity containing the conflict status and error details
+   */
+  @ExceptionHandler(IdempotencyConflictException.class)
+  public ResponseEntity<ApiResponse<Void>> handleIdempotencyConflict(
+      @NotNull IdempotencyConflictException e
+  ) {
+    log.warn("Idempotency conflict: {}", e.getMessage());
+
+    ApiResponse<Void> response = ApiResponse.<Void>builder()
+        .success(false)
+        .message(e.getMessage())
+        .data(null)
+        .build();
+
+    return ResponseEntity
+        .status(HttpStatus.CONFLICT)
+        .body(response);
+  }
+
+  /**
    * Handles general unexpected application exceptions
    * and returns an internal server error response.
    *
