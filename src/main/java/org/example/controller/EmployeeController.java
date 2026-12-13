@@ -3,7 +3,6 @@ package org.example.controller;
 import jakarta.validation.Valid;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.example.dto.common.ApiResponse;
 import org.example.dto.request.AddEmployeeRequest;
 import org.example.dto.response.AddEmployeeResponse;
@@ -27,7 +26,6 @@ import org.springframework.web.bind.annotation.RestController;
 /**
  * Employee Management Controller.
  */
-@Slf4j
 @RestController
 @RequestMapping("/api/employees")
 @RequiredArgsConstructor
