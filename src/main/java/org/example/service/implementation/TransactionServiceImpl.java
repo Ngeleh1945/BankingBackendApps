@@ -25,6 +25,7 @@ import org.example.service.IdempotencyService;
 import org.example.service.TransactionHistoryService;
 import org.example.service.TransactionService;
 import org.example.util.AuthenticationUtil;
+import org.example.util.IdempotencyValidationUtil;
 import org.example.util.RequestHashUtil;
 import org.example.util.TransactionIdentifierGenerator;
 import org.example.util.TransactionValidationUtil;
@@ -45,6 +46,7 @@ public class TransactionServiceImpl implements TransactionService {
   private final CashWithdrawalAtmService cashWithdrawalAtmService;
   private final CashWithdrawalTellerService cashWithdrawalTellerService;
   private final IdempotencyService idempotencyService;
+  private final IdempotencyValidationUtil idempotencyValidationUtil;
   private final RequestHashUtil requestHashUtil;
   private final TransactionHistoryService transactionHistoryService;
   private final TransactionIdentifierGenerator transactionIdentifierGenerator;
@@ -52,7 +54,6 @@ public class TransactionServiceImpl implements TransactionService {
 
   private static final String MY_BANK_NAME = BankConstant.bankName;
   private static final String OPERATION_TYPE_CASH_WITHDRAWAL = "CASH_WITHDRAWAL";
-  private static final int IDEMPOTENCY_KEY_MAX_LENGTH = 100;
 
   @Override
   @Transactional
@@ -111,7 +112,7 @@ public class TransactionServiceImpl implements TransactionService {
       CashWithdrawalTellerRequest tellerRequest,
       Authentication authentication
   ) {
-    validateIdempotencyKey(idempotencyKey);
+    idempotencyValidationUtil.validateIdempotencyKey(idempotencyKey);
 
     transactionValidationUtil.validateWithdrawalRequest(
         method,
@@ -119,8 +120,9 @@ public class TransactionServiceImpl implements TransactionService {
         tellerRequest
     );
 
-    CashWithdrawalIdempotencyPayload idempotencyPayload = buildIdempotencyPayload(
-        accountNumber, amount, method, atmRequest, tellerRequest
+    CashWithdrawalIdempotencyPayload idempotencyPayload = idempotencyValidationUtil
+        .buildIdempotencyPayload(
+            accountNumber, amount, method, atmRequest, tellerRequest
     );
 
     // Generate request hash
@@ -317,40 +319,6 @@ public class TransactionServiceImpl implements TransactionService {
         "Inter-account cash deposit succeeded from {} to {}",
         accountNumberSender,
         accountNumberReceiver
-    );
-  }
-
-  private void validateIdempotencyKey(String idempotencyKey) {
-    if (idempotencyKey == null || idempotencyKey.isBlank()) {
-      throw new IllegalArgumentException("Idempotency key is required");
-    }
-    if (idempotencyKey.length() > IDEMPOTENCY_KEY_MAX_LENGTH) {
-      throw new IllegalArgumentException(
-          "Idempotency key exceeds maximum length of " + IDEMPOTENCY_KEY_MAX_LENGTH
-      );
-    }
-  }
-
-  private CashWithdrawalIdempotencyPayload buildIdempotencyPayload(
-      String accountNumber,
-      BigDecimal amount,
-      CashWithdrawalMethod method,
-      CashWithdrawalAtmRequest atmRequest,
-      CashWithdrawalTellerRequest tellerRequest
-  ) {
-    return new CashWithdrawalIdempotencyPayload(
-        accountNumber,
-        amount,
-        method,
-        method == CashWithdrawalMethod.ATM ? atmRequest.getAtmId() : null,
-        method == CashWithdrawalMethod.ATM ? atmRequest.getTerminalId() : null,
-        method == CashWithdrawalMethod.ATM ? atmRequest.getReferenceNumber() : null,
-        method == CashWithdrawalMethod.ATM ? atmRequest.getDispenseStatus() : null,
-        method == CashWithdrawalMethod.TELLER ? tellerRequest.getWithdrawerIdentityNumber() : null,
-        method == CashWithdrawalMethod.TELLER ? tellerRequest.getWithdrawerName() : null,
-        method == CashWithdrawalMethod.TELLER ? tellerRequest.getWithdrawalSlipNumber() : null,
-        method == CashWithdrawalMethod.TELLER ? tellerRequest.getBranchName() : null,
-        method == CashWithdrawalMethod.TELLER ? tellerRequest.getTellerId() : null
     );
   }
 
