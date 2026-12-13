@@ -111,17 +111,14 @@ public class TransactionServiceImpl implements TransactionService {
       CashWithdrawalTellerRequest tellerRequest,
       Authentication authentication
   ) {
-    // Validate idempotency key
     validateIdempotencyKey(idempotencyKey);
 
-    // Validate withdrawal request (method and corresponding request DTO)
     transactionValidationUtil.validateWithdrawalRequest(
         method,
         atmRequest,
         tellerRequest
     );
 
-    // Build idempotency payload from request
     CashWithdrawalIdempotencyPayload idempotencyPayload = buildIdempotencyPayload(
         accountNumber, amount, method, atmRequest, tellerRequest
     );
@@ -129,10 +126,8 @@ public class TransactionServiceImpl implements TransactionService {
     // Generate request hash
     String requestHash = requestHashUtil.generateHash(idempotencyPayload);
 
-    // Get authenticated employee ID as owner identifier
     String ownerIdentifier = authenticationUtil.getAuthenticatedEmployeeId(authentication);
 
-    // Acquire and validate idempotency record
     var acquisition = idempotencyService.acquireAndValidateRequest(
         ownerIdentifier,
         OPERATION_TYPE_CASH_WITHDRAWAL,
@@ -140,13 +135,11 @@ public class TransactionServiceImpl implements TransactionService {
         requestHash
     );
 
-    // If request was already completed, return the stored response
     if (!acquisition.newlyCreated() && acquisition.previousResponse() != null) {
       log.info("Returning cached response for idempotency key: {}", idempotencyKey);
       return acquisition.previousResponse();
     }
 
-    // Proceed with the withdrawal operation
     BankAccount account = getAccountNumber(
         accountNumber,
         TransactionMessage.CASHWITHDRAWAL_FAILED_NOTFOUND.getDesc()
@@ -231,7 +224,6 @@ public class TransactionServiceImpl implements TransactionService {
         .createdAt(history.getCreatedAt())
         .build();
 
-    // Serialize and store the response for future idempotent retries
     String responseBody = requestHashUtil.serialize(response);
     idempotencyService.completeRequest(acquisition.idempotencyRecord(), responseBody);
 
