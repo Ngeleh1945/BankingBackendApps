@@ -131,12 +131,48 @@ class EmployeeManagementServiceIntegrationTest extends AbstractServiceIntegratio
     employeeAccountRepository.save(account);
   }
 
+  private void createHumanResourceAccount(String employeeId) {
+    RoleAccount role = new RoleAccount();
+    role.setRoleId("R03");
+    role.setDescription("Human Resource");
+
+    roleAccountRepository.save(role);
+
+    EmployeeAccount account = new EmployeeAccount();
+    account.setEmployeeId(employeeId);
+    account.setUsername("hruser");
+    account.setPassword("password");
+    account.setRoleId("R03");
+
+    employeeAccountRepository.save(account);
+  }
+
   private Authentication createUserAuthentication() {
     return new TestingAuthenticationToken(
         "user",
         "password",
         List.of(new SimpleGrantedAuthority("User"))
     );
+  }
+
+  private Authentication createHumanResourceAuthentication() {
+    return new TestingAuthenticationToken(
+        "hruser",
+        "password",
+        List.of(new SimpleGrantedAuthority("Human Resource"))
+    );
+  }
+
+  private Authentication createAdminCSAuthentication() {
+    return new TestingAuthenticationToken(
+        "admincs",
+        "password",
+        List.of(new SimpleGrantedAuthority("Admin CS"))
+    );
+  }
+
+  private Authentication createAddEmployeeAuth() {
+    return setUpAdmin();
   }
 
   private void deleteEmployee(
@@ -156,7 +192,7 @@ class EmployeeManagementServiceIntegrationTest extends AbstractServiceIntegratio
     AddEmployeeRequest request = createValidRequest("NIK001");
 
     AddEmployeeResponse response =
-        employeeManagementService.addEmployees(request);
+        employeeManagementService.addEmployees(request, createAddEmployeeAuth());
 
     assertThat(response).isNotNull();
     assertThat(response.getNik()).isEqualTo("NIK001");
@@ -173,64 +209,67 @@ class EmployeeManagementServiceIntegrationTest extends AbstractServiceIntegratio
   @Test
   @DisplayName("addEmployees - throws exception when NIK already exists")
   void addEmployees_duplicateNik_throwsException() {
-    employeeManagementService.addEmployees(createValidRequest("NIK001"));
+    employeeManagementService.addEmployees(createValidRequest("NIK001"), createAddEmployeeAuth());
 
     AddEmployeeRequest duplicateRequest = createValidRequest("NIK001");
 
-    assertThatThrownBy(() ->
-        employeeManagementService.addEmployees(duplicateRequest))
+    Authentication auth = createAddEmployeeAuth();
+
+    assertThatThrownBy(() -> employeeManagementService.addEmployees(duplicateRequest, auth))
         .isInstanceOf(IllegalStateException.class)
-        .hasMessageContaining(
-            EmployeeMessage.ALREADY_EXIST.format("NIK001")
-        );
+        .hasMessageContaining(EmployeeMessage.ALREADY_EXIST.format("NIK001"));
   }
 
-  // =========================================================
-  // GET ALL EMPLOYEES
-  // =========================================================
 
   @Test
   @DisplayName("getAllEmployees - returns all employees")
   void getAllEmployees_success() {
+    employeeAccountRepository.deleteAll();
+    employeeRepository.deleteAll();
+
+    Authentication adminAuth = createAddEmployeeAuth();
+
     AddEmployeeResponse first = employeeManagementService.addEmployees(
-        createValidRequest("NIK001")
+        createValidRequest("NIK001"), adminAuth
     );
 
     AddEmployeeResponse second = employeeManagementService.addEmployees(
-        createValidRequest("NIK002")
+        createValidRequest("NIK002"), adminAuth
     );
 
     List<ShowEmployeeResponse> employees =
         employeeManagementService.getAllEmployees();
 
-    assertThat(employees).hasSize(2);
+    assertThat(employees).hasSize(3);
 
     assertThat(employees)
         .extracting(ShowEmployeeResponse::getEmployeeId)
         .containsExactlyInAnyOrder(
+            "BRM1",
             first.getEmployeeId(),
             second.getEmployeeId()
         );
   }
 
+
   @Test
   @DisplayName("getAllEmployees - returns empty list when no employees")
   void getAllEmployees_empty() {
+    // Clean up any existing employees first
+    employeeRepository.deleteAll();
+    employeeAccountRepository.deleteAll();
+
     List<ShowEmployeeResponse> employees =
         employeeManagementService.getAllEmployees();
 
     assertThat(employees).isEmpty();
   }
 
-  // =========================================================
-  // GET EMPLOYEE BY ID
-  // =========================================================
-
   @Test
   @DisplayName("getEmployeeById - returns employee when found")
   void getEmployeeById_success() {
     AddEmployeeResponse created = employeeManagementService.addEmployees(
-        createValidRequest("NIK001")
+        createValidRequest("NIK001"), createAddEmployeeAuth()
     );
 
     GetEmployeeByIdResponse response =
@@ -266,7 +305,7 @@ class EmployeeManagementServiceIntegrationTest extends AbstractServiceIntegratio
   @DisplayName("getEmployeeByUsername - returns employee when found")
   void getEmployeeByUsername_success() {
     AddEmployeeResponse created = employeeManagementService.addEmployees(
-        createValidRequest("NIK001")
+        createValidRequest("NIK001"), createAddEmployeeAuth()
     );
 
     createUserAccount(created.getEmployeeId());
@@ -297,12 +336,55 @@ class EmployeeManagementServiceIntegrationTest extends AbstractServiceIntegratio
   // =========================================================
 
   @Test
-  @DisplayName("update - successfully updates employee with valid auth")
-  void update_success() {
+  @DisplayName("update - successfully updates employee with Human Resource auth")
+  void update_success_withHumanResource() {
+    Authentication hrAuth = createHumanResourceAuthentication();
+
+    // Need to create HR account in DB for authentication to work
+    createHumanResourceAccount("HR001");
+
+    AddEmployeeResponse created = employeeManagementService.addEmployees(
+        createValidRequest("NIK001"), createAddEmployeeAuth()
+    );
+
+    AddEmployeeRequest updateRequest = AddEmployeeRequest.builder()
+        .nik("NIK001")
+        .fullName("John Updated")
+        .gender("MALE")
+        .placeOfBirth("Bandung")
+        .dateOfBirth(LocalDate.of(1990, 5, 15))
+        .address("Jl. Updated No. 2")
+        .phoneNumber("081234567891")
+        .position("MANAGER")
+        .bankNames("Bank C")
+        .accountNumber("ACC888")
+        .npwp("NPWP888")
+        .build();
+
+    AddEmployeeResponse updated = employeeManagementService.update(
+        created.getEmployeeId(),
+        updateRequest,
+        hrAuth
+    );
+
+    assertThat(updated.getFullName()).isEqualTo("John Updated");
+    assertThat(updated.getAddress()).isEqualTo("Jl. Updated No. 2");
+    assertThat(updated.getPosition()).isEqualTo("MANAGER");
+
+    Employee saved = employeeRepository.findById(created.getEmployeeId())
+        .orElseThrow();
+
+    assertThat(saved.getFullName()).isEqualTo("John Updated");
+    assertThat(saved.getPosition()).isEqualTo("MANAGER");
+  }
+
+  @Test
+  @DisplayName("update - successfully updates employee with Super Admin auth")
+  void update_success_withSuperAdmin() {
     Authentication adminAuth = setUpAdmin();
 
     AddEmployeeResponse created = employeeManagementService.addEmployees(
-        createValidRequest("NIK001")
+        createValidRequest("NIK001"), createAddEmployeeAuth()
     );
 
     AddEmployeeRequest updateRequest = AddEmployeeRequest.builder()
@@ -355,10 +437,10 @@ class EmployeeManagementServiceIntegrationTest extends AbstractServiceIntegratio
   }
 
   @Test
-  @DisplayName("update - throws exception when unauthorized")
-  void update_unauthorized_throwsException() {
+  @DisplayName("update - throws exception when unauthorized (User role)")
+  void update_unauthorized_userRole_throwsException() {
     AddEmployeeResponse created = employeeManagementService.addEmployees(
-        createValidRequest("NIK001")
+        createValidRequest("NIK001"), createAddEmployeeAuth()
     );
 
     String employeeId = created.getEmployeeId();
@@ -375,22 +457,91 @@ class EmployeeManagementServiceIntegrationTest extends AbstractServiceIntegratio
         .hasMessageContaining("You do not have permission to");
   }
 
+  @Test
+  @DisplayName("update - throws exception when unauthorized (Admin CS role)")
+  void update_unauthorized_adminCSRole_throwsException() {
+    AddEmployeeResponse created = employeeManagementService.addEmployees(
+        createValidRequest("NIK001"), createAddEmployeeAuth()
+    );
+
+    String employeeId = created.getEmployeeId();
+    AddEmployeeRequest updateRequest = createValidRequest("NIK001");
+    Authentication unauthorizedAuth = createAdminCSAuthentication();
+
+    assertThatThrownBy(() ->
+        employeeManagementService.update(
+            employeeId,
+            updateRequest,
+            unauthorizedAuth
+        ))
+        .isInstanceOf(AccessDeniedException.class)
+        .hasMessageContaining("You do not have permission to");
+  }
+
+  @Test
+  @DisplayName("update - throws exception when unauthorized (Admin Teller role)")
+  void update_unauthorized_adminTellerRole_throwsException() {
+    AddEmployeeResponse created = employeeManagementService.addEmployees(
+        createValidRequest("NIK001"), createAddEmployeeAuth()
+    );
+
+    String employeeId = created.getEmployeeId();
+    AddEmployeeRequest updateRequest = createValidRequest("NIK001");
+    Authentication unauthorizedAuth = new TestingAuthenticationToken(
+        "teller",
+        "password",
+        List.of(new SimpleGrantedAuthority("Admin Teller"))
+    );
+
+    assertThatThrownBy(() ->
+        employeeManagementService.update(
+            employeeId,
+            updateRequest,
+            unauthorizedAuth
+        ))
+        .isInstanceOf(AccessDeniedException.class)
+        .hasMessageContaining("You do not have permission to");
+  }
+
   // =========================================================
   // DELETE EMPLOYEE
   // =========================================================
 
   @Test
-  @DisplayName("deleteEmployees - successfully deletes employee with valid auth")
-  void deleteEmployees_success() {
+  @DisplayName("deleteEmployees - successfully deletes employee with Super Admin auth")
+  void deleteEmployees_success_withSuperAdmin() {
     Authentication adminAuth = setUpAdmin();
 
     AddEmployeeResponse created = employeeManagementService.addEmployees(
-        createValidRequest("NIK001")
+        createValidRequest("NIK001"), createAddEmployeeAuth()
     );
 
     createUserAccount(created.getEmployeeId());
 
     deleteEmployee(created.getEmployeeId(), adminAuth);
+
+    assertThat(employeeRepository.findById(created.getEmployeeId()))
+        .isEmpty();
+
+    assertThat(employeeAccountRepository.findById(created.getEmployeeId()))
+        .isEmpty();
+  }
+
+  @Test
+  @DisplayName("deleteEmployees - successfully deletes employee with Human Resource auth")
+  void deleteEmployees_success_withHumanResource() {
+    Authentication hrAuth = createHumanResourceAuthentication();
+
+    // Need to create HR account in DB for authentication to work
+    createHumanResourceAccount("HR001");
+
+    AddEmployeeResponse created = employeeManagementService.addEmployees(
+        createValidRequest("NIK001"), createAddEmployeeAuth()
+    );
+
+    createUserAccount(created.getEmployeeId());
+
+    deleteEmployee(created.getEmployeeId(), hrAuth);
 
     assertThat(employeeRepository.findById(created.getEmployeeId()))
         .isEmpty();
@@ -413,10 +564,10 @@ class EmployeeManagementServiceIntegrationTest extends AbstractServiceIntegratio
   }
 
   @Test
-  @DisplayName("deleteEmployees - throws exception when unauthorized")
-  void deleteEmployees_unauthorized_throwsException() {
+  @DisplayName("deleteEmployees - throws exception when unauthorized (User role)")
+  void deleteEmployees_unauthorized_userRole_throwsException() {
     AddEmployeeResponse created = employeeManagementService.addEmployees(
-        createValidRequest("NIK001")
+        createValidRequest("NIK001"), createAddEmployeeAuth()
     );
 
     String employeeId = created.getEmployeeId();
@@ -430,6 +581,55 @@ class EmployeeManagementServiceIntegrationTest extends AbstractServiceIntegratio
             employeeId,
             unauthorizedAuth
         ))
-        .isInstanceOf(AccessDeniedException.class);
+        .isInstanceOf(AccessDeniedException.class)
+        .hasMessageContaining("You do not have permission to");
+  }
+
+  @Test
+  @DisplayName("deleteEmployees - throws exception when unauthorized (Admin CS role)")
+  void deleteEmployees_unauthorized_adminCSRole_throwsException() {
+    AddEmployeeResponse created = employeeManagementService.addEmployees(
+        createValidRequest("NIK001"), createAddEmployeeAuth()
+    );
+
+    String employeeId = created.getEmployeeId();
+
+    createUserAccount(employeeId);
+
+    Authentication unauthorizedAuth = createAdminCSAuthentication();
+
+    assertThatThrownBy(() ->
+        employeeManagementService.deleteEmployees(
+            employeeId,
+            unauthorizedAuth
+        ))
+        .isInstanceOf(AccessDeniedException.class)
+        .hasMessageContaining("You do not have permission to");
+  }
+
+  @Test
+  @DisplayName("deleteEmployees - throws exception when unauthorized (Admin Teller role)")
+  void deleteEmployees_unauthorized_adminTellerRole_throwsException() {
+    AddEmployeeResponse created = employeeManagementService.addEmployees(
+        createValidRequest("NIK001"), createAddEmployeeAuth()
+    );
+
+    String employeeId = created.getEmployeeId();
+
+    createUserAccount(employeeId);
+
+    Authentication unauthorizedAuth = new TestingAuthenticationToken(
+        "teller",
+        "password",
+        List.of(new SimpleGrantedAuthority("Admin Teller"))
+    );
+
+    assertThatThrownBy(() ->
+        employeeManagementService.deleteEmployees(
+            employeeId,
+            unauthorizedAuth
+        ))
+        .isInstanceOf(AccessDeniedException.class)
+        .hasMessageContaining("You do not have permission to");
   }
 }
