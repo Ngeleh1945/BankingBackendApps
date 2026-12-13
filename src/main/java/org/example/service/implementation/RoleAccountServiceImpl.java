@@ -38,7 +38,7 @@ public class RoleAccountServiceImpl implements RoleAccountService {
   @Override
   @Transactional
   public RoleAccount addRole(String request, Authentication authentication) {
-    validatorService.validateRolePermission(authentication, "add");
+    validatorService.validateHumanResource(authentication, "add role");
 
     repository
         .findByDescription(request)
@@ -84,7 +84,7 @@ public class RoleAccountServiceImpl implements RoleAccountService {
   @Override
   @Transactional
   public void deleteRole(String roleId, Authentication authentication) {
-    validatorService.validateRolePermission(authentication, "delete");
+    validatorService.validateHumanResource(authentication, "delete");
 
     RoleAccount roleAccount = repository.findById(roleId)
         .orElseThrow(() -> new EntityNotFoundException(RoleMessage.NOT_FOUND.format(roleId)));

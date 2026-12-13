@@ -50,7 +50,7 @@ public class AuthorizationValidatorServiceImpl implements AuthorizationValidator
   }
 
   @Override
-  public void ValidationHumanResource(Authentication authentication, String action) {
+  public void validateHumanResource(Authentication authentication, String action) {
     boolean hasPermission = authentication
         .getAuthorities()
         .stream()

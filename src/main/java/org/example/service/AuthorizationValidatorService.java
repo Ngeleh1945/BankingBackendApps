@@ -34,7 +34,7 @@ public interface AuthorizationValidatorService {
    * @param authentication the current authentication context containing granted authorities
    * @param action         the human resource action being requested
    */
-  void ValidationHumanResource(Authentication authentication, String action);
+  void validateHumanResource(Authentication authentication, String action);
   /**
    * Validates that the target employee account does not have an active session in use.
    *

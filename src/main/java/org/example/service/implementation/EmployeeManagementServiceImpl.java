@@ -34,8 +34,11 @@ public class EmployeeManagementServiceImpl implements EmployeeManagementService 
 
   @Override
   @Transactional
-  public AddEmployeeResponse addEmployees(AddEmployeeRequest request) {
-
+  public AddEmployeeResponse addEmployees(
+      AddEmployeeRequest request,
+      Authentication authentication
+  ) {
+    authorizationValidatorService.validateHumanResource(authentication, "register employee");
     String nik = request.getNik();
 
     if (repository.existsByNik(request.getNik())) {
@@ -167,7 +170,7 @@ public class EmployeeManagementServiceImpl implements EmployeeManagementService 
             "Employee with the specified employee id not found"
         ));
 
-    authorizationValidatorService.validateRolePermission(authentication, "delete");
+    authorizationValidatorService.validateHumanResource(authentication, "delete employee");
     authorizationValidatorService.validateAccountNotInUse(account, "delete", "employee");
 
     employeeAccountRepository.delete(account);
@@ -181,7 +184,7 @@ public class EmployeeManagementServiceImpl implements EmployeeManagementService 
       @NonNull AddEmployeeRequest request,
       Authentication authentication
   ) {
-    authorizationValidatorService.validateRolePermission(authentication, "modify");
+    authorizationValidatorService.validateHumanResource(authentication, "modify");
 
     Employee employee = repository
         .findById(employeeId)

@@ -45,10 +45,12 @@ public class EmployeeController {
    */
   @PostMapping
   public ResponseEntity<ApiResponse<AddEmployeeResponse>> addEmployee(
-      @Valid @RequestBody AddEmployeeRequest request) {
+      @Valid @RequestBody AddEmployeeRequest request,
+      Authentication authentication
+  ) {
 
     AddEmployeeResponse response =
-        employeeManagementService.addEmployees(request);
+        employeeManagementService.addEmployees(request, authentication);
 
     return ResponseEntity
         .status(HttpStatus.CREATED)
@@ -156,7 +158,7 @@ public class EmployeeController {
         authentication
     );
     return ResponseEntity.ok(
-        ApiResponse.success(response, "Employee successfully updated")
+        ApiResponse.success(response, "Employee successfully modify")
     );
   }
 }

@@ -1,7 +1,6 @@
 
 package org.example.service.implementation;
 
-import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.example.dto.common.TransactionHistoryCommand;
 import org.example.entity.CashDeposit;

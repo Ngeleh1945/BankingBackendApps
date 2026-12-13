@@ -19,6 +19,7 @@ import org.example.enums.TransactionMessage;
 import org.example.enums.TransactionStatus;
 import org.example.enums.TransactionType;
 import org.example.repository.BankAccountRepository;
+import org.example.service.AuthorizationValidatorService;
 import org.example.service.CashWithdrawalAtmService;
 import org.example.service.CashWithdrawalTellerService;
 import org.example.service.IdempotencyService;
@@ -42,6 +43,7 @@ import org.springframework.stereotype.Service;
 public class TransactionServiceImpl implements TransactionService {
 
   private final AuthenticationUtil authenticationUtil;
+  private final AuthorizationValidatorService authorizationValidatorService;
   private final BankAccountRepository bankAccountRepository;
   private final CashWithdrawalAtmService cashWithdrawalAtmService;
   private final CashWithdrawalTellerService cashWithdrawalTellerService;
@@ -125,7 +127,6 @@ public class TransactionServiceImpl implements TransactionService {
             accountNumber, amount, method, atmRequest, tellerRequest
     );
 
-    // Generate request hash
     String requestHash = requestHashUtil.generateHash(idempotencyPayload);
 
     String ownerIdentifier = authenticationUtil.getAuthenticatedEmployeeId(authentication);
@@ -184,6 +185,7 @@ public class TransactionServiceImpl implements TransactionService {
       }
 
       case TELLER -> {
+        authorizationValidatorService.validateTellerPermission(authentication, "withdrawal");
         CashWithdrawalTellerRequest request =
             CashWithdrawalTellerRequest.builder()
                 .transactionId(transactionId)
@@ -243,6 +245,7 @@ public class TransactionServiceImpl implements TransactionService {
       BigDecimal amount,
       Authentication authentication
   ) {
+    authorizationValidatorService.validateTellerPermission(authentication, "cash deposit");
     BankAccount account = getAccountNumber(
         accountNumber,
         TransactionMessage.CASH_DEPOSIT.getDesc()

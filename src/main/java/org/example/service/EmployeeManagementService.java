@@ -16,7 +16,7 @@ public interface EmployeeManagementService {
    *
    * @param request employee the employee details to add
    */
-  AddEmployeeResponse addEmployees(AddEmployeeRequest request);
+  AddEmployeeResponse addEmployees(AddEmployeeRequest request, Authentication authentication);
 
   /**
    * Retrieves a list of all employees.
