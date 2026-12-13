@@ -35,13 +35,28 @@ public class AuthorizationValidatorServiceImpl implements AuthorizationValidator
   }
 
   @Override
-  public void validateTransactionPermission(@NotNull Authentication authentication, String action) {
+  public void validateTellerPermission(@NotNull Authentication authentication, String action) {
     boolean hasPermission = authentication
         .getAuthorities()
         .stream()
         .map(GrantedAuthority::getAuthority)
         .anyMatch(authority ->
             "Super Admin".equals(authority) || "Admin Teller".equals(authority)
+        );
+
+    if (!hasPermission) {
+      throw new AccessDeniedException(AccountMessage.UNAUTHORIZED_ACTION.getDesc());
+    }
+  }
+
+  @Override
+  public void ValidationHumanResource(Authentication authentication, String action) {
+    boolean hasPermission = authentication
+        .getAuthorities()
+        .stream()
+        .map(GrantedAuthority::getAuthority)
+        .anyMatch(authority ->
+            "Super Admin".equals(authority) || "Human Resource".equals(authority)
         );
 
     if (!hasPermission) {

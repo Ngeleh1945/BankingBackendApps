@@ -21,11 +21,20 @@ public interface AuthorizationValidatorService {
    * transaction action. Access is restricted exclusively to users with the Super Admin
    * or Admin Teller role.
    *
-   * @param authentication the current authentication context containing user credentials and granted authorities
+   * @param authentication the current authentication context containing user credentials and
+   *                       granted authorities
    * @param action the transaction action being requested
    */
-  void validateTransactionPermission(Authentication authentication, String action);
+  void validateTellerPermission(Authentication authentication, String action);
 
+  /**
+   * Validates whether the authenticated user has permission to perform the specified
+   * human resource action.
+   *
+   * @param authentication the current authentication context containing granted authorities
+   * @param action         the human resource action being requested
+   */
+  void ValidationHumanResource(Authentication authentication, String action);
   /**
    * Validates that the target employee account does not have an active session in use.
    *
